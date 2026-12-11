@@ -1,0 +1,1 @@
+{"name":"challenge-game","version":"3.0.0","private":true,"scripts":{"start":"node server.cjs"},"engines":{"node":">=20"}}
