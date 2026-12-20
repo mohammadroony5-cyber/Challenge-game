@@ -16,7 +16,7 @@ function riskFor(x,t){return x.risk?.[t]||{q:x.q2,a:x.a2,c:x.c};}
 function makePlan(){
  const seen=new Set(meta.seen), available=shuffle(allBank().filter(x=>!x.playExcluded&&!seen.has(x.id))), taken=new Set();
  // User-provided questions receive a modest temporary sampling boost, interleaved with the rest of the bank.
- const preferred=available.filter(x=>x.source==='user-2026-12-19'), ordinary=available.filter(x=>x.source!=='user-2026-12-19'), pool=[];
+ const recentSource=x=>x.source==='user-2026-12-19'||x.source==='user-2026-12-20'; const preferred=available.filter(recentSource), ordinary=available.filter(x=>!recentSource(x)), pool=[];
  while(preferred.length||ordinary.length){const usePreferred=preferred.length&&(!ordinary.length||Math.random()<0.18);pool.push((usePreferred?preferred:ordinary).pop());}
  const person=x=>x.k==='fact'&&x.person, geo=x=>x.k==='fact'&&!x.person&&x.c==='جغرافيا', facts=x=>x.k==='fact', numbers=x=>x.k==='number';
  const excluded=new Set();
