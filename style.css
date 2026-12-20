@@ -3,3 +3,5 @@
 
 body{margin:0;background:#101824;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#cup32{min-height:100dvh}#cup32 label{display:block;margin:10px 0;font-weight:650}#cup32 input:not([type=checkbox]),#cup32 select,#cup32 textarea{display:block;width:100%;font:inherit;color:#fff;background:#101824;border:1px solid #5a6b80;border-radius:9px;padding:10px;min-height:44px;margin-top:5px}#cup32 .check{display:flex;align-items:center;gap:8px}#cup32 .check input{width:20px;height:20px}#cup32 .archive-row{border-bottom:1px solid #42516a;padding:10px 0}#cup32 .message{background:#2b3345;border:1px solid #a78c58;border-radius:10px;padding:10px;margin-top:10px;color:#f5d28c}#cup32 .row{flex-wrap:wrap}#cup32 .score{overflow-wrap:anywhere}#cup32 button{overflow-wrap:anywhere}
 #cup32 [hidden]{display:none!important}
+
+#cup32 .track{grid-auto-flow:column;grid-auto-columns:1fr}
