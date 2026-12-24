@@ -14,6 +14,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-001"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/kz.png"
   ]
  },
  {
@@ -30,6 +33,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-002"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/kg.png"
   ]
  },
  {
@@ -46,6 +52,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-003"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/np.png"
   ]
  },
  {
@@ -62,6 +71,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-004"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/lk.png"
   ]
  },
  {
@@ -78,6 +90,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-005"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/bt.png"
   ]
  },
  {
@@ -94,6 +109,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-006"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/mn.png"
   ]
  },
  {
@@ -110,6 +128,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-007"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ge.png"
   ]
  },
  {
@@ -126,6 +147,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-008"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/am.png"
   ]
  },
  {
@@ -142,6 +166,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-009"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/az.png"
   ]
  },
  {
@@ -158,6 +185,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-010"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/uz.png"
   ]
  },
  {
@@ -174,6 +204,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-011"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/hr.png"
   ]
  },
  {
@@ -190,6 +223,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-012"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/si.png"
   ]
  },
  {
@@ -206,6 +242,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-013"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/sk.png"
   ]
  },
  {
@@ -222,6 +261,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-014"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ee.png"
   ]
  },
  {
@@ -238,6 +280,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-015"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/lv.png"
   ]
  },
  {
@@ -254,6 +299,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-016"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/lt.png"
   ]
  },
  {
@@ -270,6 +318,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-017"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/is.png"
   ]
  },
  {
@@ -286,6 +337,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-018"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/fi.png"
   ]
  },
  {
@@ -302,6 +356,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-019"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/uy.png"
   ]
  },
  {
@@ -318,6 +375,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-021"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ec.png"
   ]
  },
  {
@@ -334,6 +394,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-022"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/co.png"
   ]
  },
  {
@@ -350,6 +413,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-023"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/gh.png"
   ]
  },
  {
@@ -366,6 +432,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-024"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/et.png"
   ]
  },
  {
@@ -382,6 +451,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-025"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ke.png"
   ]
  },
  {
@@ -398,6 +470,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-026"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/tz.png"
   ]
  },
  {
@@ -748,6 +823,10 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-044"
+  ],
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Chichen_Itza-El_Castillo.jpg/500px-Chichen_Itza-El_Castillo.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/45/Chichen_Itza-El_Castillo.jpg"
   ]
  },
  {
@@ -1023,6 +1102,10 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-59"
+  ],
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Ishtar_gate_Pergamon_Museum.JPG/500px-Ishtar_gate_Pergamon_Museum.JPG",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ishtar_gate_Pergamon_Museum.JPG"
   ]
  },
  {
@@ -1039,6 +1122,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-001"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/al.png"
   ]
  },
  {
@@ -1057,6 +1143,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-002"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/mk.png"
   ]
  },
  {
@@ -1073,6 +1162,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-003"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/rs.png"
   ]
  },
  {
@@ -1091,6 +1183,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-004"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ba.png"
   ]
  },
  {
@@ -1109,6 +1204,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-005"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/me.png"
   ]
  },
  {
@@ -1127,6 +1225,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-006"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/md.png"
   ]
  },
  {
@@ -1145,6 +1246,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-007"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/by.png"
   ]
  },
  {
@@ -1161,6 +1265,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-008"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/bg.png"
   ]
  },
  {
@@ -1177,6 +1284,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-009"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ro.png"
   ]
  },
  {
@@ -1195,6 +1305,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-010"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/cz.png"
   ]
  },
  {
@@ -1213,6 +1326,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-011"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/hu.png"
   ]
  },
  {
@@ -1231,6 +1347,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-012"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ie.png"
   ]
  },
  {
@@ -1247,6 +1366,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-013"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/no.png"
   ]
  },
  {
@@ -1263,6 +1385,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-014"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/dk.png"
   ]
  },
  {
@@ -1279,6 +1404,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-015"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/cl.png"
   ]
  },
  {
@@ -1295,6 +1423,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-016"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/py.png"
   ]
  },
  {
@@ -1311,6 +1442,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-017"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/pe.png"
   ]
  },
  {
@@ -1327,6 +1461,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-018"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/bo.png"
   ]
  },
  {
@@ -1343,6 +1480,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-019"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ve.png"
   ]
  },
  {
@@ -1359,6 +1499,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-020"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/cm.png"
   ]
  },
  {
@@ -1375,6 +1518,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-021"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/sn.png"
   ]
  },
  {
@@ -1393,6 +1539,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-022"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ci.png"
   ]
  },
  {
@@ -1409,6 +1558,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-023"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ao.png"
   ]
  },
  {
@@ -1425,6 +1577,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-024"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/mz.png"
   ]
  },
  {
@@ -1441,6 +1596,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-025"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/ph.png"
   ]
  },
  {
@@ -1457,6 +1615,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-026"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/my.png"
   ]
  },
  {
@@ -1473,6 +1634,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-027"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/vn.png"
   ]
  },
  {
@@ -1489,6 +1653,9 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v551-028"
+  ],
+  "imageFallbacks": [
+   "https://flagcdn.com/w320/th.png"
   ]
  },
  {
@@ -2155,7 +2322,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-063"
   ],
-  "credit": "Bernard Gagnon — CC BY-SA / GFDL، التفاصيل في صفحة الملف."
+  "credit": "Bernard Gagnon — CC BY-SA / GFDL، التفاصيل في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Al_Khazneh.jpg/500px-Al_Khazneh.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/94/Al_Khazneh.jpg"
+  ]
  },
  {
   "id": "img-v551-064",
@@ -2175,7 +2346,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-064"
   ],
-  "credit": "Bjørn Christian Tørrissen — CC BY-SA / GFDL، التفاصيل في صفحة الملف."
+  "credit": "Bjørn Christian Tørrissen — CC BY-SA / GFDL، التفاصيل في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/500px-Angkor_Wat.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/41/Angkor_Wat.jpg"
+  ]
  },
  {
   "id": "img-v551-065",
@@ -2197,7 +2372,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-065"
   ],
-  "credit": "Mervat — CC BY-SA 4.0."
+  "credit": "Mervat — CC BY-SA 4.0.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Alhambra_-_Court_of_the_Lions.jpg/500px-Alhambra_-_Court_of_the_Lions.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/35/Alhambra_-_Court_of_the_Lions.jpg"
+  ]
  },
  {
   "id": "img-v551-066",
@@ -2219,7 +2398,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-066"
   ],
-  "credit": "Reda Kerbouche — الترخيص في صفحة الملف."
+  "credit": "Reda Kerbouche — الترخيص في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Exterior_of_the_Sagrada_Fam%C3%ADlia.jpg/500px-Exterior_of_the_Sagrada_Fam%C3%ADlia.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/fc/Exterior_of_the_Sagrada_Fam%C3%ADlia.jpg"
+  ]
  },
  {
   "id": "img-v551-067",
@@ -2239,7 +2422,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-067"
   ],
-  "credit": "stevehfung — الترخيص في صفحة الملف."
+  "credit": "stevehfung — الترخيص في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Machu_Picchu%2C_Overlook_1.jpg/500px-Machu_Picchu%2C_Overlook_1.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/9c/Machu_Picchu%2C_Overlook_1.jpg"
+  ]
  },
  {
   "id": "img-v551-068",
@@ -2261,7 +2448,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-068"
   ],
-  "credit": "Sepi — ملكية عامة."
+  "credit": "Sepi — ملكية عامة.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Terracotta_warriors_pit1.jpg/500px-Terracotta_warriors_pit1.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/bb/Terracotta_warriors_pit1.jpg"
+  ]
  },
  {
   "id": "img-v551-069",
@@ -2282,7 +2473,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-069"
   ],
-  "credit": "Rajeev Shah India — CC BY-SA 4.0."
+  "credit": "Rajeev Shah India — CC BY-SA 4.0.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Taj_Mahal_Of_Agra.jpg/500px-Taj_Mahal_Of_Agra.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/c1/Taj_Mahal_Of_Agra.jpg"
+  ]
  },
  {
   "id": "img-v551-070",
@@ -2303,7 +2498,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-070"
   ],
-  "credit": "Wikimedia Commons — المؤلف والترخيص في صفحة الملف."
+  "credit": "Wikimedia Commons — المؤلف والترخيص في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Leaning_Tower_of_Pisa.jpg/500px-The_Leaning_Tower_of_Pisa.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/97/The_Leaning_Tower_of_Pisa.jpg"
+  ]
  },
  {
   "id": "img-v551-071",
@@ -2324,7 +2523,11 @@ window.IMAGE_BANK=[
    "img-v551-071"
   ],
   "credit": "Harris & Ewing — CC0.",
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Albert_Einstein_1921.jpg/500px-Albert_Einstein_1921.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/80/Albert_Einstein_1921.jpg"
+  ]
  },
  {
   "id": "img-v551-072",
@@ -2345,7 +2548,11 @@ window.IMAGE_BANK=[
    "img-v551-072"
   ],
   "credit": "Napoleon Sarony — ملكية عامة.",
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Nikola_Tesla_(1890).jpg/500px-Nikola_Tesla_(1890).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/79/Nikola_Tesla_(1890).jpg"
+  ]
  },
  {
   "id": "img-v551-073",
@@ -2365,7 +2572,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-073"
   ],
-  "credit": "Henri Manuel — ملكية عامة."
+  "credit": "Henri Manuel — ملكية عامة.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Marie_Curie_c1920.jpg/500px-Marie_Curie_c1920.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/7e/Marie_Curie_c1920.jpg"
+  ]
  },
  {
   "id": "img-v551-074",
@@ -2385,7 +2596,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-074"
   ],
-  "credit": "صورة تاريخية، تفاصيل الحقوق في صفحة الملف."
+  "credit": "صورة تاريخية، تفاصيل الحقوق في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/500px-Mahatma-Gandhi%2C_studio%2C_1931.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg"
+  ]
  },
  {
   "id": "img-v551-075",
@@ -2406,7 +2621,11 @@ window.IMAGE_BANK=[
    "img-v551-075"
   ],
   "credit": "صورة تاريخية — ملكية عامة وفق صفحة الملف.",
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/A.Hafez.jpg/500px-A.Hafez.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/9f/A.Hafez.jpg"
+  ]
  },
  {
   "id": "img-v551-076",
@@ -2428,7 +2647,11 @@ window.IMAGE_BANK=[
    "img-v551-076"
   ],
   "credit": "Wikimedia Commons — CC BY-SA 4.0، صاحب الصورة في صفحة الملف.",
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/%D8%A7%D9%85_%D9%83%D9%84%D8%AB%D9%88%D9%85.jpg/500px-%D8%A7%D9%85_%D9%83%D9%84%D8%AB%D9%88%D9%85.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/8c/%D8%A7%D9%85_%D9%83%D9%84%D8%AB%D9%88%D9%85.jpg"
+  ]
  },
  {
   "id": "img-v551-077",
@@ -2448,7 +2671,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-077"
   ],
-  "credit": "صورة أُطلقت في الملكية العامة."
+  "credit": "صورة أُطلقت في الملكية العامة.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Vulpes_zerda.jpg/500px-Vulpes_zerda.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/72/Vulpes_zerda.jpg"
+  ]
  },
  {
   "id": "img-v551-078",
@@ -2468,7 +2695,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-078"
   ],
-  "credit": "Hans Hillewaert — CC BY-SA 4.0."
+  "credit": "Hans Hillewaert — CC BY-SA 4.0.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Meerkat_(Suricata_suricatta).jpg/500px-Meerkat_(Suricata_suricatta).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/c4/Meerkat_(Suricata_suricatta).jpg"
+  ]
  },
  {
   "id": "img-v551-079",
@@ -2489,7 +2720,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-079"
   ],
-  "credit": "Rod Cassidy / Sangha Lodge — CC BY 2.0 وفق صفحة الملف."
+  "credit": "Rod Cassidy / Sangha Lodge — CC BY 2.0 وفق صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Pangolin.jpg/500px-Pangolin.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a3/Pangolin.jpg"
+  ]
  },
  {
   "id": "img-v551-080",
@@ -2510,7 +2745,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-080"
   ],
-  "credit": "Nasreddine Nas'h — CC BY-SA 4.0."
+  "credit": "Nasreddine Nas'h — CC BY-SA 4.0.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Ambystoma_mexicanum_photo.jpg/500px-Ambystoma_mexicanum_photo.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/16/Ambystoma_mexicanum_photo.jpg"
+  ]
  },
  {
   "id": "img-v551-081",
@@ -2530,7 +2769,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-081"
   ],
-  "credit": "Jf1911jf1911 — ملكية عامة."
+  "credit": "Jf1911jf1911 — ملكية عامة.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Toco_Toucan_(Ramphastos_toco).jpg/500px-Toco_Toucan_(Ramphastos_toco).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/37/Toco_Toucan_(Ramphastos_toco).jpg"
+  ]
  },
  {
   "id": "img-v551-082",
@@ -2551,7 +2794,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-082"
   ],
-  "credit": "Patrick Verdier — استخدام حر وفق صفحة الملف."
+  "credit": "Patrick Verdier — استخدام حر وفق صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Shoebill.jpg/500px-Shoebill.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/6d/Shoebill.jpg"
+  ]
  },
  {
   "id": "img-v551-083",
@@ -2571,7 +2818,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-083"
   ],
-  "credit": "Wikimedia Commons — المؤلف والترخيص في صفحة الملف."
+  "credit": "Wikimedia Commons — المؤلف والترخيص في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Secretary_Bird.jpg/500px-Secretary_Bird.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/2f/Secretary_Bird.jpg"
+  ]
  },
  {
   "id": "img-v551-084",
@@ -2591,7 +2842,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-084"
   ],
-  "credit": "Ahoerstemeier — CC BY-SA 3.0."
+  "credit": "Ahoerstemeier — CC BY-SA 3.0.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Rambutan.jpg/500px-Rambutan.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/26/Rambutan.jpg"
+  ]
  },
  {
   "id": "img-v551-085",
@@ -2612,7 +2867,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-085"
   ],
-  "credit": "Wikimedia Commons — المؤلف والترخيص في صفحة الملف."
+  "credit": "Wikimedia Commons — المؤلف والترخيص في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Mangosteen_Fruit.jpg/500px-Mangosteen_Fruit.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/50/Mangosteen_Fruit.jpg"
+  ]
  },
  {
   "id": "img-v551-086",
@@ -2632,7 +2891,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-086"
   ],
-  "credit": "Lemur12 — CC BY-SA / GFDL، التفاصيل في صفحة الملف."
+  "credit": "Lemur12 — CC BY-SA / GFDL، التفاصيل في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Durian_fruit.JPG/500px-Durian_fruit.JPG",
+   "https://upload.wikimedia.org/wikipedia/commons/c/c8/Durian_fruit.JPG"
+  ]
  },
  {
   "id": "img-v551-087",
@@ -2654,7 +2917,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-087"
   ],
-  "credit": "Wikimedia Commons — المؤلف والترخيص في صفحة الملف."
+  "credit": "Wikimedia Commons — المؤلف والترخيص في صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/%22Passion_fruit%22.jpg/500px-%22Passion_fruit%22.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/3a/%22Passion_fruit%22.jpg"
+  ]
  },
  {
   "id": "img-v551-088",
@@ -2676,7 +2943,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-088"
   ],
-  "credit": "Vincent van Gogh — ملكية عامة."
+  "credit": "Vincent van Gogh — ملكية عامة.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/VanGogh-starry_night.jpg/500px-VanGogh-starry_night.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/cd/VanGogh-starry_night.jpg"
+  ]
  },
  {
   "id": "img-v551-089",
@@ -2698,7 +2969,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-089"
   ],
-  "credit": "Johannes Vermeer — ملكية عامة."
+  "credit": "Johannes Vermeer — ملكية عامة.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/1665_Girl_with_a_Pearl_EarringFXD.jpg/500px-1665_Girl_with_a_Pearl_EarringFXD.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/61/1665_Girl_with_a_Pearl_EarringFXD.jpg"
+  ]
  },
  {
   "id": "img-v551-090",
@@ -2720,7 +2995,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-090"
   ],
-  "credit": "Hokusai / Art Institute of Chicago — CC0."
+  "credit": "Hokusai / Art Institute of Chicago — CC0.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/The_Great_Wave_off_Kanagawa.png/500px-The_Great_Wave_off_Kanagawa.png",
+   "https://upload.wikimedia.org/wikipedia/commons/1/15/The_Great_Wave_off_Kanagawa.png"
+  ]
  },
  {
   "id": "img-v551-091",
@@ -2741,7 +3020,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-091"
   ],
-  "credit": "British Museum — CC0 وفق صفحة الملف."
+  "credit": "British Museum — CC0 وفق صفحة الملف.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/British_Museum_Hebrew_astrolabe.jpg/500px-British_Museum_Hebrew_astrolabe.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/31/British_Museum_Hebrew_astrolabe.jpg"
+  ]
  },
  {
   "id": "img-v551-092",
@@ -2762,7 +3045,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-092"
   ],
-  "credit": "Edaen — CC BY 3.0."
+  "credit": "Edaen — CC BY 3.0.",
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Remington_typewriter.JPG/500px-Remington_typewriter.JPG",
+   "https://upload.wikimedia.org/wikipedia/commons/9/9b/Remington_typewriter.JPG"
+  ]
  },
  {
   "id": "img-v552-001",
@@ -2783,7 +3070,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-001"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Usain_Bolt_Rio_2016.jpg/500px-Usain_Bolt_Rio_2016.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/ac/Usain_Bolt_Rio_2016.jpg"
+  ]
  },
  {
   "id": "img-v552-002",
@@ -2804,7 +3095,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-002"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Nadal_2017.jpg/500px-Nadal_2017.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/81/Nadal_2017.jpg"
+  ]
  },
  {
   "id": "img-v552-003",
@@ -2824,7 +3119,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-003"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Michael_Jordan_in_2014.jpg/500px-Michael_Jordan_in_2014.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/ae/Michael_Jordan_in_2014.jpg"
+  ]
  },
  {
   "id": "img-v552-004",
@@ -2845,7 +3144,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-004"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Mike_Tyson_2019_by_Glenn_Francis.jpg/500px-Mike_Tyson_2019_by_Glenn_Francis.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e1/Mike_Tyson_2019_by_Glenn_Francis.jpg"
+  ]
  },
  {
   "id": "img-v552-005",
@@ -2865,7 +3168,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-005"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Michael_Jackson_1984.jpg/500px-Michael_Jackson_1984.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/04/Michael_Jackson_1984.jpg"
+  ]
  },
  {
   "id": "img-v552-006",
@@ -2885,7 +3192,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-006"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Rowan_Atkinson%2C_2011.jpg/500px-Rowan_Atkinson%2C_2011.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a2/Rowan_Atkinson%2C_2011.jpg"
+  ]
  },
  {
   "id": "img-v552-007",
@@ -2905,7 +3216,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-007"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Jackie_Chan_in_2012.jpg/500px-Jackie_Chan_in_2012.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/67/Jackie_Chan_in_2012.jpg"
+  ]
  },
  {
   "id": "img-v552-008",
@@ -2927,7 +3242,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-008"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Schwarzenegger_1984.jpg/500px-Schwarzenegger_1984.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f8/Schwarzenegger_1984.jpg"
+  ]
  },
  {
   "id": "img-v552-009",
@@ -2947,7 +3266,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-009"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Bruce_Lee_1973.jpg/500px-Bruce_Lee_1973.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/ca/Bruce_Lee_1973.jpg"
+  ]
  },
  {
   "id": "img-v552-010",
@@ -2967,7 +3290,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-010"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Shakira_2011.jpg/500px-Shakira_2011.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/50/Shakira_2011.jpg"
+  ]
  },
  {
   "id": "img-v552-011",
@@ -2988,7 +3315,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-011"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/President_Barack_Obama.jpg/500px-President_Barack_Obama.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/8d/President_Barack_Obama.jpg"
+  ]
  },
  {
   "id": "img-v552-012",
@@ -3008,7 +3339,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-012"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Elon_Musk%2C_2018_(cropped).jpg/500px-Elon_Musk%2C_2018_(cropped).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/06/Elon_Musk%2C_2018_(cropped).jpg"
+  ]
  },
  {
   "id": "img-v552-013",
@@ -3029,7 +3364,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-013"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Bill_Gates_1977.png/500px-Bill_Gates_1977.png",
+   "https://upload.wikimedia.org/wikipedia/commons/9/91/Bill_Gates_1977.png"
+  ]
  },
  {
   "id": "img-v552-014",
@@ -3049,7 +3388,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-014"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Haifa_Wehbe.jpg/500px-Haifa_Wehbe.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b1/Haifa_Wehbe.jpg"
+  ]
  },
  {
   "id": "img-v552-015",
@@ -3069,7 +3412,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-015"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/George_Wassouf.jpg/500px-George_Wassouf.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e9/George_Wassouf.jpg"
+  ]
  },
  {
   "id": "img-v552-016",
@@ -3089,7 +3436,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-016"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Kathem_Al_Saher.jpg/500px-Kathem_Al_Saher.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/41/Kathem_Al_Saher.jpg"
+  ]
  },
  {
   "id": "img-v552-017",
@@ -3109,7 +3460,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-017"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Nancy_Ajram_performs_at_the_Dbayeh_International_Festival_(41917801115).jpg/500px-Nancy_Ajram_performs_at_the_Dbayeh_International_Festival_(41917801115).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/3f/Nancy_Ajram_performs_at_the_Dbayeh_International_Festival_(41917801115).jpg"
+  ]
  },
  {
   "id": "img-v552-018",
@@ -3129,7 +3484,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-018"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/The_Lebanese_Singer_Elissa_visits_The_Cannes_International_Fashion_Photography_Festival.jpg/500px-The_Lebanese_Singer_Elissa_visits_The_Cannes_International_Fashion_Photography_Festival.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/c1/The_Lebanese_Singer_Elissa_visits_The_Cannes_International_Fashion_Photography_Festival.jpg"
+  ]
  },
  {
   "id": "img-v552-019",
@@ -3149,7 +3508,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-019"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Nizar_qabbani_01.jpg/500px-Nizar_qabbani_01.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d6/Nizar_qabbani_01.jpg"
+  ]
  },
  {
   "id": "img-v552-020",
@@ -3169,7 +3532,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-020"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Younis_Mahmoud.jpg/500px-Younis_Mahmoud.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d1/Younis_Mahmoud.jpg"
+  ]
  },
  {
   "id": "img-v552-021",
@@ -3191,7 +3558,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-021"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Ali_Sistani_edit1.jpg/500px-Ali_Sistani_edit1.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/1c/Ali_Sistani_edit1.jpg"
+  ]
  },
  {
   "id": "img-v552-022",
@@ -3211,7 +3582,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-022"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/%D9%85%D9%82%D8%AA%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1.jpeg/500px-%D9%85%D9%82%D8%AA%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1.jpeg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/fb/%D9%85%D9%82%D8%AA%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1.jpeg"
+  ]
  },
  {
   "id": "img-v552-023",
@@ -3231,7 +3606,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-023"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Naguib_Mahfouz_1950s.jpg/500px-Naguib_Mahfouz_1950s.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e6/Naguib_Mahfouz_1950s.jpg"
+  ]
  },
  {
   "id": "img-v552-024",
@@ -3252,7 +3631,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-024"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Lionel_Messi_-_2011.jpg/500px-Lionel_Messi_-_2011.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/25/Lionel_Messi_-_2011.jpg"
+  ]
  },
  {
   "id": "img-v552-025",
@@ -3273,7 +3656,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-025"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Maradona_1970.jpg/500px-Maradona_1970.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/be/Maradona_1970.jpg"
+  ]
  },
  {
   "id": "img-v552-026",
@@ -3294,7 +3681,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-026"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Zinedine_zidane_wcf_2006-edit.jpg/500px-Zinedine_zidane_wcf_2006-edit.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/19/Zinedine_zidane_wcf_2006-edit.jpg"
+  ]
  },
  {
   "id": "img-v552-027",
@@ -3315,7 +3706,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-027"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Michael_Phelps_August_2016.jpg/500px-Michael_Phelps_August_2016.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/c6/Michael_Phelps_August_2016.jpg"
+  ]
  },
  {
   "id": "img-v552-028",
@@ -3336,7 +3731,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-028"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Serena_Williams_2013.jpg/500px-Serena_Williams_2013.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/0d/Serena_Williams_2013.jpg"
+  ]
  },
  {
   "id": "img-v552-029",
@@ -3358,7 +3757,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-029"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Roger_Federer_RG2012.jpg/500px-Roger_Federer_RG2012.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/43/Roger_Federer_RG2012.jpg"
+  ]
  },
  {
   "id": "img-v552-030",
@@ -3379,7 +3782,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-030"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/LeBron_James_Dec_2012.jpg/500px-LeBron_James_Dec_2012.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/1a/LeBron_James_Dec_2012.jpg"
+  ]
  },
  {
   "id": "img-v552-031",
@@ -3399,7 +3806,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-031"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/John_Cena_July_2018.jpg/500px-John_Cena_July_2018.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/60/John_Cena_July_2018.jpg"
+  ]
  },
  {
   "id": "img-v552-032",
@@ -3419,7 +3830,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-032"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tom_cruise_1989.jpg/500px-Tom_cruise_1989.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a5/Tom_cruise_1989.jpg"
+  ]
  },
  {
   "id": "img-v552-033",
@@ -3441,7 +3856,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-033"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Leonardo_DiCaprio_2002.jpg/500px-Leonardo_DiCaprio_2002.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/80/Leonardo_DiCaprio_2002.jpg"
+  ]
  },
  {
   "id": "img-v552-034",
@@ -3461,7 +3880,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-034"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Amitabh_Bachchan_2013.jpg/500px-Amitabh_Bachchan_2013.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/5e/Amitabh_Bachchan_2013.jpg"
+  ]
  },
  {
   "id": "img-v552-035",
@@ -3483,7 +3906,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-035"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/ShahrukhKhan.jpg/500px-ShahrukhKhan.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/31/ShahrukhKhan.jpg"
+  ]
  },
  {
   "id": "img-v552-036",
@@ -3504,7 +3931,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-036"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Abd_al-Karim_Qasim_portrait_1960.jpg/500px-Abd_al-Karim_Qasim_portrait_1960.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/33/Abd_al-Karim_Qasim_portrait_1960.jpg"
+  ]
  },
  {
   "id": "img-v552-037",
@@ -3524,7 +3955,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-037"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ahmad_Hassan_el_Bakr.jpg/500px-Ahmad_Hassan_el_Bakr.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/3f/Ahmad_Hassan_el_Bakr.jpg"
+  ]
  },
  {
   "id": "img-v552-038",
@@ -3544,7 +3979,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-038"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Saddam_Hussein_1980.jpg/500px-Saddam_Hussein_1980.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/79/Saddam_Hussein_1980.jpg"
+  ]
  },
  {
   "id": "img-v552-039",
@@ -3564,7 +4003,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-039"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Ibrahim_al-Jaafari.jpg/500px-Ibrahim_al-Jaafari.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/77/Ibrahim_al-Jaafari.jpg"
+  ]
  },
  {
   "id": "img-v552-040",
@@ -3582,7 +4025,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-040"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Ayad_Allawi.jpg/500px-Ayad_Allawi.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/06/Ayad_Allawi.jpg"
+  ]
  },
  {
   "id": "img-v552-041",
@@ -3603,7 +4050,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-041"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Yasser-arafat-1999.jpg/500px-Yasser-arafat-1999.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b7/Yasser-arafat-1999.jpg"
+  ]
  },
  {
   "id": "img-v552-042",
@@ -3625,7 +4076,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-042"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Queen_Elizabeth_II_1959.jpg/500px-Queen_Elizabeth_II_1959.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/aa/Queen_Elizabeth_II_1959.jpg"
+  ]
  },
  {
   "id": "img-v552-043",
@@ -3646,7 +4101,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-043"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Diana%2C_Princess_of_Wales_1997_(2)_(3).jpg/500px-Diana%2C_Princess_of_Wales_1997_(2)_(3).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/0b/Diana%2C_Princess_of_Wales_1997_(2)_(3).jpg"
+  ]
  },
  {
   "id": "img-v552-044",
@@ -3667,7 +4126,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-044"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Pele_con_brasil.jpg/500px-Pele_con_brasil.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a9/Pele_con_brasil.jpg"
+  ]
  },
  {
   "id": "img-v552-045",
@@ -3688,7 +4151,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-045"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Muhammad_Ali_at_Watts_Summer_Festival.jpg/500px-Muhammad_Ali_at_Watts_Summer_Festival.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/cb/Muhammad_Ali_at_Watts_Summer_Festival.jpg"
+  ]
  },
  {
   "id": "img-v552-046",
@@ -3708,7 +4175,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-046"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Najwa_Karam.jpg/500px-Najwa_Karam.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/65/Najwa_Karam.jpg"
+  ]
  },
  {
   "id": "img-v552-047",
@@ -3728,7 +4199,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-047"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Ali_Al-Wardi.png/500px-Ali_Al-Wardi.png",
+   "https://upload.wikimedia.org/wikipedia/commons/8/8d/Ali_Al-Wardi.png"
+  ]
  },
  {
   "id": "img-v552-048",
@@ -3748,7 +4223,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-048"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Nour_El-Sherif.jpg/500px-Nour_El-Sherif.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/08/Nour_El-Sherif.jpg"
+  ]
  },
  {
   "id": "img-v552-049",
@@ -3769,7 +4248,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-049"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Soad_Hosny_(1972).jpg/500px-Soad_Hosny_(1972).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/28/Soad_Hosny_(1972).jpg"
+  ]
  },
  {
   "id": "img-v552-050",
@@ -3787,7 +4270,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-050"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Ahmed_Radhi.png/500px-Ahmed_Radhi.png",
+   "https://upload.wikimedia.org/wikipedia/commons/f/ff/Ahmed_Radhi.png"
+  ]
  },
  {
   "id": "img-v552-051",
@@ -3807,7 +4294,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-051"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Zaha_Hadid_in_Heydar_Aliyev_Cultural_center_in_Baku_nov_2013_(cropped).jpg/500px-Zaha_Hadid_in_Heydar_Aliyev_Cultural_center_in_Baku_nov_2013_(cropped).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/90/Zaha_Hadid_in_Heydar_Aliyev_Cultural_center_in_Baku_nov_2013_(cropped).jpg"
+  ]
  },
  {
   "id": "img-v552-052",
@@ -3828,7 +4319,11 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-052"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Mohammed_Shia'_Al_Sudani_in_2025_(cropped).jpg/500px-Mohammed_Shia'_Al_Sudani_in_2025_(cropped).jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e7/Mohammed_Shia'_Al_Sudani_in_2025_(cropped).jpg"
+  ]
  },
  {
   "id": "img-v552-053",
@@ -3848,6 +4343,10 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v552-053"
   ],
-  "listedPerson": true
+  "listedPerson": true,
+  "imageFallbacks": [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Hussain_Al_Jassmi_Profile_Picture.jpg/500px-Hussain_Al_Jassmi_Profile_Picture.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/80/Hussain_Al_Jassmi_Profile_Picture.jpg"
+  ]
  }
 ];
