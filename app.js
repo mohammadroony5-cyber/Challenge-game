@@ -90,7 +90,15 @@ function makePlan(){
    else for(const x of first){taken.delete(x.id);excluded.delete(norm(x.a));}
   }
  }else if(hardTicket<0.95){
-  const pair=findRiskPair(facts,excluded,true);
+  // The shared wager is fair to both teams even for a difficult question with no twin
+  // in its narrow topic. Give every difficult fact a route into play, with a reserve of equal format.
+  const candidates=shuffle(pool.filter(v=>facts(v)&&hardQuestion(v)&&!taken.has(v.id)));
+  let pair=null;
+  for(const a of candidates){
+   const compatible=candidates.filter(b=>a.id!==b.id&&norm(a.a)!==norm(b.a)&&norm(a.q)!==norm(b.q)&&choiceCount(a)===choiceCount(b));
+   const b=compatible.find(v=>v.c===a.c&&(v.level??5)===(a.level??5))||compatible.find(v=>(v.level??5)===(a.level??5))||compatible[0];
+   if(b){pair=[a,b];break;}
+  }
   if(pair){hardWager=reservePair(pair,excluded);hardRound=shuffle([1,5])[0];}
  }
  // Primary and reserve auctions have identical topic and personality allocations.
