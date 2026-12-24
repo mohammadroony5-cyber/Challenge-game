@@ -1,4 +1,4 @@
-const CACHE='challenge5-shell-v556-images244';
+const CACHE='challenge5-shell-v557-images244';
 const PHOTO_CACHE='challenge5-verified-photos-v1';
 const FILES=['./','./index.html','./style.css','./bank.js','./image-bank.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(p=>new Request(new URL(p,self.location.href),{cache:'reload'})))).then(()=>self.skipWaiting()));});
