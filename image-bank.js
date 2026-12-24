@@ -768,7 +768,8 @@ window.IMAGE_BANK=[
   "level": 7,
   "ids": [
    "img-v55-045"
-  ]
+  ],
+  "listedPerson": true
  },
  {
   "id": "img-v55-046",
@@ -2322,7 +2323,8 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-071"
   ],
-  "credit": "Harris & Ewing — CC0."
+  "credit": "Harris & Ewing — CC0.",
+  "listedPerson": true
  },
  {
   "id": "img-v551-072",
@@ -2342,7 +2344,8 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-072"
   ],
-  "credit": "Napoleon Sarony — ملكية عامة."
+  "credit": "Napoleon Sarony — ملكية عامة.",
+  "listedPerson": true
  },
  {
   "id": "img-v551-073",
@@ -2402,7 +2405,8 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-075"
   ],
-  "credit": "صورة تاريخية — ملكية عامة وفق صفحة الملف."
+  "credit": "صورة تاريخية — ملكية عامة وفق صفحة الملف.",
+  "listedPerson": true
  },
  {
   "id": "img-v551-076",
@@ -2423,7 +2427,8 @@ window.IMAGE_BANK=[
   "ids": [
    "img-v551-076"
   ],
-  "credit": "Wikimedia Commons — CC BY-SA 4.0، صاحب الصورة في صفحة الملف."
+  "credit": "Wikimedia Commons — CC BY-SA 4.0، صاحب الصورة في صفحة الملف.",
+  "listedPerson": true
  },
  {
   "id": "img-v551-077",
@@ -2758,5 +2763,1091 @@ window.IMAGE_BANK=[
    "img-v551-092"
   ],
   "credit": "Edaen — CC BY 3.0."
+ },
+ {
+  "id": "img-v552-001",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "يوسين بولت",
+  "alt": [
+   "بولت",
+   "أوسين بولت"
+  ],
+  "hint": "رياضي جامايكي من أبطال سباقات السرعة.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Usain_Bolt_Rio_2016.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Usain_Bolt_Rio_2016.jpg",
+  "credit": "Agência Brasil — CC BY 3.0 BR",
+  "level": 7,
+  "ids": [
+   "img-v552-001"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-002",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "رافاييل نادال",
+  "alt": [
+   "نادال",
+   "رافائيل نادال"
+  ],
+  "hint": "لاعب تنس إسباني اشتهر على الملاعب الترابية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Nadal_2017.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Nadal_2017.jpg",
+  "credit": "Carine06 — CC BY-SA 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-002"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-003",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "مايكل جوردان",
+  "alt": [
+   "جوردان"
+  ],
+  "hint": "لاعب كرة سلة ارتبط اسمه بشيكاغو بولز.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Jordan_in_2014.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_Jordan_in_2014.jpg",
+  "credit": "Defense.gov — ملكية عامة",
+  "level": 7,
+  "ids": [
+   "img-v552-003"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-004",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "مايك تايسون",
+  "alt": [
+   "تايسون",
+   "مايكل تايسون"
+  ],
+  "hint": "ملاكم أمريكي من فئة الوزن الثقيل.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mike_Tyson_2019_by_Glenn_Francis.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Mike_Tyson_2019_by_Glenn_Francis.jpg",
+  "credit": "Glenn Francis / PacificProDigital.com — الترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-004"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-005",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "مايكل جاكسون",
+  "alt": [
+   "ملك البوب"
+  ],
+  "hint": "مطرب أمريكي ارتبط اسمه بألبوم Thriller.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Jackson_1984.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_1984.jpg",
+  "credit": "White House Photo — ملكية عامة",
+  "level": 7,
+  "ids": [
+   "img-v552-005"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-006",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "روان أتكينسون",
+  "alt": [
+   "مستر بين"
+  ],
+  "hint": "ممثل بريطاني اشتهر بالكوميديا.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rowan_Atkinson%2C_2011.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Rowan_Atkinson%2C_2011.jpg",
+  "credit": "Eva Rinaldi — CC BY-SA 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-006"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-007",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "جاكي شان",
+  "alt": [
+   "جاكي تشان"
+  ],
+  "hint": "ممثل ارتبط اسمه بأفلام الحركة والكوميديا في هونغ كونغ.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jackie_Chan_in_2012.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Jackie_Chan_in_2012.jpg",
+  "credit": "Toms Norde / State Chancellery of Latvia — CC BY-SA 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-007"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-008",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "أرنولد شوارزنيغر",
+  "alt": [
+   "أرنولد",
+   "ارنولد",
+   "شوارزنيجر"
+  ],
+  "hint": "ممثل اشتهر أيضاً في رياضة كمال الأجسام.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Schwarzenegger_1984.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Schwarzenegger_1984.jpg",
+  "credit": "Michael Arthur Worden Evans / White House — ملكية عامة",
+  "level": 7,
+  "ids": [
+   "img-v552-008"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-009",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "بروس لي",
+  "alt": [
+   "Bruce Lee"
+  ],
+  "hint": "ممثل وفنان قتالي من أشهر أفلامه عودة التنين.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bruce_Lee_1973.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Bruce_Lee_1973.jpg",
+  "credit": "صورة تاريخية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-009"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-010",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "شاكيرا",
+  "alt": [
+   "Shakira"
+  ],
+  "hint": "مطربة كولومبية غنت بالإسبانية والإنجليزية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shakira_2011.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Shakira_2011.jpg",
+  "credit": "Georges Biard — الترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-010"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-011",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "باراك أوباما",
+  "alt": [
+   "أوباما",
+   "اوباما"
+  ],
+  "hint": "شغل منصب رئيس الولايات المتحدة سابقاً.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Barack_Obama.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+  "credit": "Pete Souza / White House — ملكية عامة",
+  "level": 7,
+  "ids": [
+   "img-v552-011"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-012",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "إيلون ماسك",
+  "alt": [
+   "إيلون مسك"
+  ],
+  "hint": "رجل أعمال ارتبط اسمه بشركات الفضاء والسيارات الكهربائية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk%2C_2018_(cropped).jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk%2C_2018_(cropped).jpg",
+  "credit": "The Royal Society — CC BY-SA 3.0",
+  "level": 7,
+  "ids": [
+   "img-v552-012"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-013",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "بيل غيتس",
+  "alt": [
+   "بيل جيتس",
+   "بيل كيتس"
+  ],
+  "hint": "رجل أعمال شارك في تأسيس شركة مايكروسوفت.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bill_Gates_1977.png?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Bill_Gates_1977.png",
+  "credit": "صورة تاريخية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-013"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-014",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "هيفاء وهبي",
+  "alt": [
+   "هيفا وهبي"
+  ],
+  "hint": "مطربة وممثلة لبنانية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Haifa_Wehbe.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Haifa_Wehbe.jpg",
+  "credit": "masser — CC BY-SA 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-014"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-015",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "جورج وسوف",
+  "alt": [
+   "سلطان الطرب"
+  ],
+  "hint": "مطرب سوري من مدينة الكفرون.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/George_Wassouf.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:George_Wassouf.jpg",
+  "credit": "صورة Flickr — المؤلف والترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-015"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-016",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "كاظم الساهر",
+  "alt": [
+   "قيصر الغناء العربي"
+  ],
+  "hint": "مطرب عراقي اشتهر بغناء قصائد نزار قباني.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kathem_Al_Saher.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Kathem_Al_Saher.jpg",
+  "credit": "Ahmed Zayer — الترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-016"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-017",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "نانسي عجرم",
+  "alt": [
+   "Nancy Ajram"
+  ],
+  "hint": "مطربة لبنانية اشتهرت بأغاني الأطفال أيضاً.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Nancy_Ajram_performs_at_the_Dbayeh_International_Festival_(41917801115).jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Nancy_Ajram_performs_at_the_Dbayeh_International_Festival_(41917801115).jpg",
+  "credit": "al-Musawwir al-Mustaqil — الترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-017"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-018",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "إليسا",
+  "alt": [
+   "إليسار خوري"
+  ],
+  "hint": "مطربة لبنانية اشتهرت بالأغاني الرومانسية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Lebanese_Singer_Elissa_visits_The_Cannes_International_Fashion_Photography_Festival.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Lebanese_Singer_Elissa_visits_The_Cannes_International_Fashion_Photography_Festival.jpg",
+  "credit": "Wikimedia Commons — المؤلف والترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-018"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-019",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "نزار قباني",
+  "alt": [
+   "نزار قبانى"
+  ],
+  "hint": "شاعر سوري اشتهر بقصائده العاطفية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Nizar_qabbani_01.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Nizar_qabbani_01.jpg",
+  "credit": "صورة تاريخية — تفاصيل الترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-019"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-020",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "يونس محمود",
+  "alt": [
+   "السفاح"
+  ],
+  "hint": "لاعب كرة قدم عراقي كان قائداً للمنتخب.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Younis_Mahmoud.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Younis_Mahmoud.jpg",
+  "credit": "Khalid Al-Muslmani — CC BY 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-020"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-021",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "علي السيستاني",
+  "alt": [
+   "السيد السيستاني",
+   "السيد علي السيستاني",
+   "السيستاني"
+  ],
+  "hint": "مرجع ديني مقيم في النجف الأشرف.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ali_Sistani_edit1.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Ali_Sistani_edit1.jpg",
+  "credit": "IsaKazimi — ملكية عامة",
+  "level": 7,
+  "ids": [
+   "img-v552-021"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-022",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "مقتدى الصدر",
+  "alt": [
+   "السيد مقتدى الصدر"
+  ],
+  "hint": "شخصية دينية وسياسية عراقية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%D9%85%D9%82%D8%AA%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1.jpeg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%82%D8%AA%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1.jpeg",
+  "credit": "Hussein alyasery — CC BY-SA 4.0",
+  "level": 7,
+  "ids": [
+   "img-v552-022"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-023",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "نجيب محفوظ",
+  "alt": [
+   "نجيب محفو ظ"
+  ],
+  "hint": "روائي مصري حصل على نوبل في الأدب.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Naguib_Mahfouz_1950s.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Naguib_Mahfouz_1950s.jpg",
+  "credit": "صورة تاريخية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-023"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-024",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "ليونيل ميسي",
+  "alt": [
+   "ميسي",
+   "ليو ميسي"
+  ],
+  "hint": "لاعب كرة قدم أرجنتيني لعب سنوات طويلة في برشلونة.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_-_2011.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_-_2011.jpg",
+  "credit": "Ludovic Péron — CC BY-SA (التفاصيل في المصدر)",
+  "level": 7,
+  "ids": [
+   "img-v552-024"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-025",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "دييغو مارادونا",
+  "alt": [
+   "مارادونا",
+   "دييغو أرماندو مارادونا"
+  ],
+  "hint": "نجم أرجنتيني لعب لنادي نابولي.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Maradona_1970.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Maradona_1970.jpg",
+  "credit": "صورة تاريخية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-025"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-026",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "زين الدين زيدان",
+  "alt": [
+   "زيدان",
+   "زيزو"
+  ],
+  "hint": "لاعب ومدرب فرنسي ارتبط اسمه بريال مدريد.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Zinedine_zidane_wcf_2006-edit.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Zinedine_zidane_wcf_2006-edit.jpg",
+  "credit": "David Ruddell — CC BY 2.0؛ النسخة المنشورة في Commons",
+  "level": 7,
+  "ids": [
+   "img-v552-026"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-027",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "مايكل فيلبس",
+  "alt": [
+   "مايكل فليبس",
+   "مايكل فلبس"
+  ],
+  "hint": "رياضي أمريكي اشتهر بالسباحة الأولمبية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Phelps_August_2016.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_Phelps_August_2016.jpg",
+  "credit": "Fernando Frazão / Agência Brasil — CC BY 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-027"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-028",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "سيرينا ويليامز",
+  "alt": [
+   "سيرينا وليامس",
+   "سيرينا وليامز"
+  ],
+  "hint": "لاعبة تنس أمريكية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Serena_Williams_2013.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Serena_Williams_2013.jpg",
+  "credit": "Vinod Divakaran / Doha Stadium Plus — CC BY 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-028"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-029",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "روجر فيدرر",
+  "alt": [
+   "روجير فدرير",
+   "فيدرر",
+   "روجر فدرر"
+  ],
+  "hint": "لاعب تنس سويسري.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Roger_Federer_RG2012.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Roger_Federer_RG2012.jpg",
+  "credit": "Carine06 — CC BY-SA؛ التفاصيل في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-029"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-030",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "ليبرون جيمس",
+  "alt": [
+   "ليبرون",
+   "ليبرون جيمز"
+  ],
+  "hint": "لاعب كرة سلة أمريكي ارتبط اسمه بكليفلاند وميامي.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/LeBron_James_Dec_2012.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_Dec_2012.jpg",
+  "credit": "36600796@N04 / Flickr — الترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-030"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-031",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "جون سينا",
+  "alt": [
+   "John Cena"
+  ],
+  "hint": "مصارع وممثل أمريكي.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Cena_July_2018.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Cena_July_2018.jpg",
+  "credit": "Gage Skidmore — الترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-031"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-032",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "توم كروز",
+  "alt": [
+   "Tom Cruise"
+  ],
+  "hint": "ممثل اشتهر بسلسلة أفلام المهمة المستحيلة.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tom_cruise_1989.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Tom_cruise_1989.jpg",
+  "credit": "Alan Light — CC BY 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-032"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-033",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "ليوناردو دي كابريو",
+  "alt": [
+   "ليونارديو ديكاربيو",
+   "ليوناردو ديكابريو",
+   "دي كابريو"
+  ],
+  "hint": "ممثل أمريكي فاز بأوسكار عن فيلم The Revenant.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_DiCaprio_2002.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Leonardo_DiCaprio_2002.jpg",
+  "credit": "Georges Biard — CC BY-SA 3.0",
+  "level": 7,
+  "ids": [
+   "img-v552-033"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-034",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "أميتاب باتشان",
+  "alt": [
+   "اميتاب"
+  ],
+  "hint": "ممثل هندي من نجوم بوليوود.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Amitabh_Bachchan_2013.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Amitabh_Bachchan_2013.jpg",
+  "credit": "TeachAIDS — CC BY-SA 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-034"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-035",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "شاه روخ خان",
+  "alt": [
+   "شاروخان",
+   "شاروخ خان",
+   "شاه رخ خان"
+  ],
+  "hint": "ممثل هندي اشتهر بالأفلام الرومانسية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/ShahrukhKhan.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:ShahrukhKhan.jpg",
+  "credit": "Bollywood Hungama — CC BY 3.0",
+  "level": 7,
+  "ids": [
+   "img-v552-035"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-036",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "عبد الكريم قاسم",
+  "alt": [
+   "عبدالكريم قاسم",
+   "الزعيم عبد الكريم قاسم"
+  ],
+  "hint": "رئيس وزراء العراق بعد ثورة 14 تموز 1958.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Abd_al-Karim_Qasim_portrait_1960.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Abd_al-Karim_Qasim_portrait_1960.jpg",
+  "credit": "دليل الجمهورية العراقية، 1960 — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-036"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-037",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "أحمد حسن البكر",
+  "alt": [
+   "البكر"
+  ],
+  "hint": "رئيس عراقي سابق تولى الحكم عام 1968.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahmad_Hassan_el_Bakr.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Ahmad_Hassan_el_Bakr.jpg",
+  "credit": "صورة تاريخية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-037"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-038",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "صدام حسين",
+  "alt": [
+   "صدام"
+  ],
+  "hint": "رئيس عراقي سابق تولى الحكم عام 1979.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Saddam_Hussein_1980.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Saddam_Hussein_1980.jpg",
+  "credit": "وكالة الأنباء العراقية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-038"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-039",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "إبراهيم الجعفري",
+  "alt": [
+   "الجعفري"
+  ],
+  "hint": "سياسي عراقي تولى رئاسة الوزراء في 2005.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ibrahim_al-Jaafari.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Ibrahim_al-Jaafari.jpg",
+  "credit": "White House — ملكية عامة",
+  "level": 7,
+  "ids": [
+   "img-v552-039"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-040",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "إياد علاوي",
+  "alt": [],
+  "hint": "سياسي عراقي ترأس الحكومة المؤقتة عام 2004.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ayad_Allawi.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Ayad_Allawi.jpg",
+  "credit": "Foreign, Commonwealth and Development Office — OGL",
+  "level": 7,
+  "ids": [
+   "img-v552-040"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-041",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "ياسر عرفات",
+  "alt": [
+   "أبو عمار",
+   "ابو عمار"
+  ],
+  "hint": "شخصية سياسية فلسطينية ارتبط اسمه بمنظمة التحرير.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Yasser-arafat-1999.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Yasser-arafat-1999.jpg",
+  "credit": "Hans Jørn Storgaard Andersen — CC BY-SA 3.0",
+  "level": 7,
+  "ids": [
+   "img-v552-041"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-042",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "إليزابيث الثانية",
+  "alt": [
+   "الملكة اليزابيث",
+   "الملكة إليزابيث",
+   "الملكة إليزابيث الثانية"
+  ],
+  "hint": "ملكة بريطانية من القرن العشرين والحادي والعشرين.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Elizabeth_II_1959.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_II_1959.jpg",
+  "credit": "Library and Archives Canada — ملكية عامة",
+  "level": 7,
+  "ids": [
+   "img-v552-042"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-043",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "الأميرة ديانا",
+  "alt": [
+   "ديانا",
+   "الملكة ديانا"
+  ],
+  "hint": "شخصية من العائلة الملكية البريطانية، عرفت بلقب أميرة ويلز.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Diana%2C_Princess_of_Wales_1997_(2)_(3).jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Diana%2C_Princess_of_Wales_1997_(2)_(3).jpg",
+  "credit": "John Mathew Smith — CC BY-SA 2.0",
+  "level": 7,
+  "ids": [
+   "img-v552-043"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-044",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "بيليه",
+  "alt": [
+   "بيلي",
+   "Pelé"
+  ],
+  "hint": "لاعب برازيلي فاز بثلاث بطولات لكأس العالم كلاعب.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pele_con_brasil.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Pele_con_brasil.jpg",
+  "credit": "صورة تاريخية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-044"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-045",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "محمد علي كلاي",
+  "alt": [
+   "محمد علي",
+   "كاسيوس كلاي"
+  ],
+  "hint": "ملاكم أمريكي شهير من الوزن الثقيل.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad_Ali_at_Watts_Summer_Festival.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Muhammad_Ali_at_Watts_Summer_Festival.jpg",
+  "credit": "Los Angeles Times / UCLA Library — CC BY 4.0؛ المؤلف في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-045"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-046",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "نجوى كرم",
+  "alt": [
+   "شمس الأغنية اللبنانية"
+  ],
+  "hint": "مطربة لبنانية.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Najwa_Karam.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Najwa_Karam.jpg",
+  "credit": "Ahmed Zayer — الترخيص في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-046"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-047",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "علي الوردي",
+  "alt": [
+   "الوردي"
+  ],
+  "hint": "عالم اجتماع عراقي صاحب كتاب وعاظ السلاطين.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ali_Al-Wardi.png?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Ali_Al-Wardi.png",
+  "credit": "صورة تاريخية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-047"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-048",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "نور الشريف",
+  "alt": [
+   "نورالشريف"
+  ],
+  "hint": "ممثل مصري من أعماله لن أعيش في جلباب أبي.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Nour_El-Sherif.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Nour_El-Sherif.jpg",
+  "credit": "Raafat — ملكية عامة / CC BY-SA 3.0",
+  "level": 7,
+  "ids": [
+   "img-v552-048"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-049",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "سعاد حسني",
+  "alt": [
+   "سعاد حسنى",
+   "سندريلا الشاشة العربية"
+  ],
+  "hint": "ممثلة مصرية اشتهرت بأفلام الستينيات والسبعينيات.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Soad_Hosny_(1972).jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Soad_Hosny_(1972).jpg",
+  "credit": "صورة تاريخية — تفاصيل الملكية العامة في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-049"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-050",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "أحمد راضي",
+  "alt": [],
+  "hint": "مهاجم عراقي شارك في كأس العالم 1986.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahmed_Radhi.png?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Ahmed_Radhi.png",
+  "credit": "Wikimedia Commons — CC0",
+  "level": 7,
+  "ids": [
+   "img-v552-050"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-051",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "زها حديد",
+  "alt": [
+   "زهاء حديد"
+  ],
+  "hint": "معمارية عراقية بريطانية حازت جائزة بريتزكر.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Zaha_Hadid_in_Heydar_Aliyev_Cultural_center_in_Baku_nov_2013_(cropped).jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Zaha_Hadid_in_Heydar_Aliyev_Cultural_center_in_Baku_nov_2013_(cropped).jpg",
+  "credit": "Wikimedia Commons — Free Art License؛ المؤلف في المصدر",
+  "level": 7,
+  "ids": [
+   "img-v552-051"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-052",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "محمد شياع السوداني",
+  "alt": [
+   "محمد شياع",
+   "السوداني"
+  ],
+  "hint": "سياسي عراقي ترأس مجلس الوزراء عام 2022.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mohammed_Shia'_Al_Sudani_in_2025_(cropped).jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Mohammed_Shia'_Al_Sudani_in_2025_(cropped).jpg",
+  "credit": "Khamenei.ir — CC BY 4.0؛ نسخة Commons",
+  "level": 7,
+  "ids": [
+   "img-v552-052"
+  ],
+  "listedPerson": true
+ },
+ {
+  "id": "img-v552-053",
+  "k": "I",
+  "group": "person",
+  "c": "شخصيات من القائمة المعتمدة",
+  "q": "من هذه الشخصية؟",
+  "a": "حسين الجسمي",
+  "alt": [
+   "الجسمي"
+  ],
+  "hint": "مطرب إماراتي.",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hussain_Al_Jassmi_Profile_Picture.jpg?width=800",
+  "source": "https://commons.wikimedia.org/wiki/File:Hussain_Al_Jassmi_Profile_Picture.jpg",
+  "credit": "QNT — CC BY-SA 4.0",
+  "level": 7,
+  "ids": [
+   "img-v552-053"
+  ],
+  "listedPerson": true
  }
 ];
