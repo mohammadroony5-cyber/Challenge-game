@@ -42,8 +42,30 @@ function auctionDomain(x){
 const hardIds=new Set((window.BASE_BANK||[]).filter(x=>x.k==='fact'&&x.difficulty>=7).map(x=>x.id));
 const hardQuestion=x=>x.k==='fact'&&(x.difficulty!=null?Number(x.difficulty)>=7:hardIds.has(x.id)||(x.level??5)>=7||((x.level??5)===6&&auctionDomain(x)!=='math'));
 const auctionPerson=x=>!!x.person&&!['cartoon','math','geo'].includes(auctionDomain(x));
+const repeatEligible=x=>x.k==='fact'&&(auctionDomain(x)==='geo'||auctionPerson(x));
+const restrictedHard=x=>hardQuestion(x)&&!repeatEligible(x);
+const auctionEligible=x=>x.k==='fact'&&!restrictedHard(x)&&(!choiceCount(x)||(repeatEligible(x)&&hardQuestion(x)));
 function makePlan(){
- const seen=new Set(meta.seen), available=shuffle(allBank().filter(x=>!x.playExcluded&&!seen.has(x.id))), taken=new Set();
+ const seen=new Set(meta.seen),bank=allBank().filter(x=>!x.playExcluded),available=shuffle(bank.filter(x=>!seen.has(x.id))),taken=new Set();
+ // Occasional reuse, exclusively geographical and non-cartoon personality facts.
+ // At most two previously seen IDs may enter the whole plan (including reserves).
+ // Exclude the last 100 shown IDs. Never clear or bypass the remaining seen history.
+ const cooldown=new Set(meta.seen.slice(-100)),recycled=new Set();
+ if(Math.random()<0.35){
+  const old=shuffle(bank.filter(x=>seen.has(x.id)&&!cooldown.has(x.id)&&repeatEligible(x)));
+  const freshGeo=available.filter(x=>auctionEligible(x)&&auctionDomain(x)==='geo').length;
+  const preferGeo=freshGeo<12||Math.random()<0.5;
+  const roles=[...old.filter(x=>(auctionDomain(x)==='geo')===preferGeo),...old.filter(x=>(auctionDomain(x)==='geo')!==preferGeo)];
+  // Select two with the same auction domain/role, difficulty band and format,
+  // preferably a usable auction pair. These IDs may also be drawn in wager/risk.
+  let pair=null;
+  for(const a of roles.filter(auctionEligible)){
+   const b=roles.find(v=>auctionEligible(v)&&v.id!==a.id&&norm(v.a)!==norm(a.a)&&norm(v.q)!==norm(a.q)&&auctionDomain(v)===auctionDomain(a)&&auctionPerson(v)===auctionPerson(a)&&hardQuestion(v)===hardQuestion(a)&&choiceCount(v)===choiceCount(a));
+   if(b){pair=[a,b];break;}
+  }
+  if(!pair&&roles.length)pair=roles.slice(0,2);
+  for(const x of pair||[]){recycled.add(x.id);available.unshift(x);}
+ }
  // User-provided questions receive a modest temporary sampling boost, interleaved with the rest of the bank.
  const recentSource=x=>x.source==='user-2026-12-19'||x.source==='user-2026-12-20'||x.source==='user-2026-12-21'; const preferred=available.filter(recentSource), ordinary=available.filter(x=>!recentSource(x)), pool=[];
  while(preferred.length||ordinary.length){const usePreferred=preferred.length&&(!ordinary.length||Math.random()<0.18);pool.push((usePreferred?preferred:ordinary).pop());}
@@ -56,8 +78,8 @@ function makePlan(){
    taken.add(x.id);answers.add(norm(x.a));return x;
  }
  function findRiskPair(prefer,answers,wantHard=false,extra=()=>true){
-  const available=pool.filter(v=>facts(v)&&hardQuestion(v)===wantHard&&extra(v)&&!taken.has(v.id)&&!answers.has(norm(v.a)));
-  const compatible=(a,b)=>a.id!==b.id&&norm(a.a)!==norm(b.a)&&norm(a.q)!==norm(b.q)&&a.c===b.c&&!!a.person===!!b.person&&((a.level??5)===(b.level??5))&&choiceCount(a)===choiceCount(b);
+  const available=pool.filter(v=>facts(v)&&restrictedHard(v)===wantHard&&extra(v)&&!taken.has(v.id)&&!answers.has(norm(v.a)));
+  const compatible=(a,b)=>a.id!==b.id&&norm(a.a)!==norm(b.a)&&norm(a.q)!==norm(b.q)&&a.c===b.c&&!!a.person===!!b.person&&hardQuestion(a)===hardQuestion(b)&&((a.level??5)===(b.level??5))&&choiceCount(a)===choiceCount(b);
   function curated(pred,groups=RISK_GROUPS){
    const map=new Map(available.filter(pred).map(v=>[v.id,v]));
    for(const group of shuffle(groups)){
@@ -92,7 +114,7 @@ function makePlan(){
  }else if(hardTicket<0.95){
   // The shared wager is fair to both teams even for a difficult question with no twin
   // in its narrow topic. Give every difficult fact a route into play, with a reserve of equal format.
-  const candidates=shuffle(pool.filter(v=>facts(v)&&hardQuestion(v)&&!taken.has(v.id)));
+  const candidates=shuffle(pool.filter(v=>facts(v)&&restrictedHard(v)&&!taken.has(v.id)));
   let pair=null;
   for(const a of candidates){
    const compatible=candidates.filter(b=>a.id!==b.id&&norm(a.a)!==norm(b.a)&&norm(a.q)!==norm(b.q)&&choiceCount(a)===choiceCount(b));
@@ -106,7 +128,7 @@ function makePlan(){
   const main=[],spare=[],usedMain=new Set(),usedSpare=new Set(),counts=new Map(),slots=[];
   const groups=new Map();
   for(const x of pool){
-   if(!facts(x)||hardQuestion(x)||choiceCount(x)||taken.has(x.id))continue;
+   if(!auctionEligible(x)||taken.has(x.id))continue;
    const d=auctionDomain(x);if(!groups.has(d))groups.set(d,[]);groups.get(d).push(x);
   }
   let priorityCount=0,newCount=0,geoCount=0,personCount=0;
@@ -115,12 +137,12 @@ function makePlan(){
    const free=g.filter(v=>!taken.has(v.id)&&(role==='person'?auctionPerson(v):role==='geo'?d==='geo'&&!auctionPerson(v):d!=='geo'&&!auctionPerson(v)));
    if(free.length<2)return null;
    const ranked=[...free].sort((a,b)=>{
-    const value=x=>(priorityCount<2&&x.auctionPriority?2:0)+(newCount<2&&newBatch(x)?1:0);
+    const value=x=>(recycled.has(x.id)?4:0)+(priorityCount<2&&x.auctionPriority?2:0)+(newCount<2&&newBatch(x)?1:0);
     return value(b)-value(a);
    });
    for(const a of ranked){
     if(usedMain.has(norm(a.a)))continue;
-    const candidates=free.filter(b=>!usedSpare.has(norm(b.a))&&b.id!==a.id&&norm(b.a)!==norm(a.a)&&norm(b.q)!==norm(a.q));
+    const candidates=free.filter(b=>!usedSpare.has(norm(b.a))&&b.id!==a.id&&norm(b.a)!==norm(a.a)&&norm(b.q)!==norm(a.q)&&hardQuestion(b)===hardQuestion(a)&&choiceCount(b)===choiceCount(a));
     const same=candidates.find(b=>b.c===a.c&&!!b.person===!!a.person&&(b.level??5)===(a.level??5));
     const level=candidates.find(b=>(b.level??5)===(a.level??5));
     const b=same||level||candidates[0];
@@ -177,7 +199,7 @@ function makePlan(){
  function pack(k,i,alt){
   if(k==='G'){let x=take(Math.random()<0.40?v=>numbers(v)&&newBatch(v):numbers,numbers);return {k,c:esc(x.c),q:esc(x.q),a:Number(x.a),e:esc(x.ex||''),ids:[x.id]};}
   let prefer=i===9||i===7?x=>facts(x)&&!x.person&&x.group!=='مدن'&&x.group!=='عواصم':person;
-  const ordinaryFacts=v=>facts(v)&&!hardQuestion(v),newFacts=v=>ordinaryFacts(v)&&newBatch(v);
+  const ordinaryFacts=v=>facts(v)&&!restrictedHard(v),newFacts=v=>ordinaryFacts(v)&&newBatch(v);
   let x=k==='W'&&i===hardRound&&hardWager?hardWager[alt?1:0]:take(Math.random()<(k==='W'?0.40:0.30)?newFacts:v=>ordinaryFacts(v)&&prefer(v),ordinaryFacts,excluded);
   if(k==='W')return {k,c:esc(x.c),q:esc(x.q),a:esc(x.a),ids:[x.id]};
   const pair=i===hardRound&&hardRisks?hardRisks[alt?1:0]:takeRiskPair(prefer,excluded);return {k,c:esc(x.c),q:esc(x.q),a:esc(x.a),risk:pair.map(y=>({q:esc(y.q),a:esc(y.a),c:esc(y.c)})),ids:[x.id,...pair.map(y=>y.id)]};
@@ -221,7 +243,7 @@ function makePlan(){
  const picPairs=shuffle(primary).map((v,i)=>[v,selectedPeople[i+1]]);
  base.splice(3,0,picPairs[0]);base.splice(8,0,picPairs[1]);base.splice(12,0,picPairs[2]);return base;
 }
-function markSeen(){meta.seen=[...new Set([...meta.seen,...q().ids])];}
+function markSeen(){const ids=new Set(q().ids);meta.seen=[...meta.seen.filter(id=>!ids.has(id)),...ids];}
 const labels={A:'المزاد',W:'الرهان',G:'التخمين',D:'الرهان المضاعف',L:'الجواب الأخير',T:'السؤال الحاسم',I:'الصورة المجهولة'},rules={I:'صورة واحدة للفريقين • 30 ثانية • الصحيح +3 لكل فريق. المساعدة بقرار الحكم للجميع، دون تأثير على النقاط. لا رهان ولا جوكر.',A:'مزايدة 3–10. نجاح: 3–4 = +3، 5–6 = +4، 7–9 = +5، 10 = +6. الفشل: +3 للخصم.',W:'رهان 1–4 قبل السؤال. الصحيح يربح الرهان والخاطئ يخسره.',G:'مطابق +5، الأقرب +3، تعادل غير مطابق +2 لكل فريق.',D:'السؤال الأول مشترك؛ خطأ −1، صحيح: انسحاب +2 أو مغامرة +5 / −2. لكل فريق سؤال مغامرة مختلف ومتقارب الصعوبة.',L:'٥–٨ إجابات مخفية. رهان ٢ أو ٤ أو ٦. ٥٠ ثانية و٣ أخطاء. للمنافس فرصة سرقة خلال ٢٠ ثانية بلا أخطاء. النجاح كامل الرهان، فشل الفريقين نصفه للمراهن. لا خصم ولا جوكر.'};
 const initial=()=>({m:[[],[]],active:0,i:0,score:[0,0],used:[false,false],log:[],p:'setup',sec:30,deadline:0,manual:false,alt:false,plan:null,id:null});
 let s=initial(),hist=[],persist=true;
@@ -303,8 +325,8 @@ function startTiebreak(){
  s.alt=false;s.j=[false,false];s.t=(s.tieAttempt-1+(s.tieFirst??(s.tieFirst=Math.random()<0.5?0:1)))%2;s.raw=[null,null];s.g=[null,null];s.entered=[false,false];s.digits='';s.ask='';s.p='ready';clock();
 }
 function commit(){const d=delta(),tie=q().k==='T';s.score=s.score.map((v,t)=>v+d[t]);if(!tie)s.used=s.used.map((v,t)=>v||s.j[t]);s.log.push({i:tie?s.plan.length+(s.tieAttempt||1)-1:s.i,k:q().k,d});if(tie||s.i===s.plan.length-1){if(s.score[0]===s.score[1])startTiebreak();else finish()}else{s.i++;fresh()}}
-const B=(l,a,v='',c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`,F=(l,a,v='',c='primary',dis=false)=>B(l,a,v,'full '+c,dis),P=h=>`<div class="panel">${h}</div>`,T=h=>`<div class="two">${h}</div>`,three=h=>`<div class="three">${h}</div>`,head=()=>`<div class="row"><b class="gold">🏆 بطولة التحدي 5.5.8</b><span class="muted">${s.p==='end'?'النهائي':s.tie?'السؤال الحاسم '+s.tieAttempt:`الجولة ${s.i+1}/${s.plan.length}`}</span></div>`+T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}"><b>${team(t)}</b><div class="num">${s.score[t]}</div><span class="muted">🃏 ${s.used[t]?'مستعمل':'متاح'}</span></div>`).join(''))+`<div class="track" style="grid-template-columns:repeat(${s.plan.length},1fr)">${s.plan.map((_,i)=>`<i class="${i<s.i||s.p==='end'||s.tie?'done':i===s.i?'now':''}"></i>`).join('')}</div>`,heading=()=>`<div class="row"><h3>${labels[q().k]}</h3><span class="muted">${q().c}${s.alt?' • بديل':''}</span></div>`,key=a=>F(s.key?'إخفاء الجواب':'👁 جواب الحكم','key','','')+(s.key?`<div class="answer">${a}</div>`:''),turn=()=>`<p class="gold">دور ${team(s.t)}</p><p class="muted">الإجابة شفهياً وسراً للحكم.</p>`,timer=()=>P(`<div class="row"><div id="cup32clock" class="num">${left()} ث</div>${B(s.deadline?'⏸ إيقاف':s.started?'▶ استئناف':'▶ ابدأ الوقت','timer','','primary',left()===0)}</div><div class="bar"><i id="cup32bar" style="width:${left()/duration()*100}%;background:#6bc69a"></i></div>${left()===0?'<p class="muted">انتهى الوقت. ثبّت فقط الإجابات التي قيلت قبله.</p>':''}`),log=()=>P('<b>سجل النقاط</b>'+s.log.map(l=>`<div class="row"><span>${l.i+1}. ${labels[l.k]}</span><b>${sign(l.d[0])} | ${sign(l.d[1])}</b></div>`).join(''));
-function render(){if(s.p==='end'&&s.score[0]===s.score[1]&&Array.isArray(s.plan)&&s.plan.length){meta.archive=meta.archive.filter(x=>x.id!==s.id);startTiebreak()}persistNow();if(bankPrep){el.innerHTML=P('<h2 class="gold center">تجهيز بنك الصور للعمل دون إنترنت</h2><p>تفحص اللعبة الصور وتحفظ الناجحة على هذا الجهاز. لن تُكشف الصور أو تُستهلك الأسئلة.</p>'+notice()+F('إيقاف التجهيز','cancelBankPrep','',''));return;}if(view!=='play'){renderAdmin();return;}if(prepActive){el.innerHTML=P('<h2 class="gold center">تجهيز صور البطولة</h2><p class="center">نفحص الصور الأساسية والاحتياطية قبل اللعب، دون كشفها.</p>'+notice()+F('إلغاء التجهيز','cancelPrep','',''));return;}if(s.p==='setup'){el.innerHTML=`<div class="center"><h2 class="gold">🏆 بطولة جديدة 5.5.8</h2><p>14 جولة • 6 فقرات • اختيار حر للفرق</p></div>`+P(T([0,1].map(t=>B('الفريق '+(t+1),'active',t,(t?'orange':'blue')+(s.active===t?' selected':''))).join(''))+'<p class="muted">حدد الفريق ثم اختر أسماءه.</p>'+T(names().map((n,i)=>{let t=s.m[0].includes(n)?0:s.m[1].includes(n)?1:-1;return B(esc(n),'member',i,t===0?'blue':t===1?'orange':'')}).join('')))+P(T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}">${team(t)}</div>`).join(''))+F('ابدأ البطولة','launch','','primary',!s.m.every(m=>m.length))+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('مسح الاختيار','clear','','')+F('↻ استعادة يدوية','manual','','')+(s.manual?recovery():'')+F('إدارة بنك الأسئلة والإعدادات','manage','',''))+notice()+`<p class="muted">${persist?'الحفظ التلقائي مفعّل':'الحفظ الدائم غير متاح في هذه الواجهة'}</p>`;return}if(s.ask==='home'){el.innerHTML=head()+P('<h3>العودة إلى الصفحة الرئيسية؟</h3><p>ستنتهي البطولة الحالية دون اعتماد فائز. تبقى الأسئلة المضافة والإعدادات وأرشيف البطولات محفوظة، ويمكن اختيار فرق جديدة.</p>'+T(B('نعم، العودة','yes','','red')+B('إلغاء ومواصلة اللعب','cancel')));return;}let h=head()+F('⌂ العودة إلى الصفحة الرئيسية','home','',''),x=q();switch(s.p){case 'ready':if(x.k==='I'){h+=P(heading()+'<p>'+rules.I+'</p><p class="muted">اكتبوا الإجابتين سراً؛ يبدأ الوقت بعد تحميل الصورة.</p>'+F('ابدأ تحدي الصورة','start'));break;}if(x.k==='T'){h+=P('<h2 class="gold center">🤝 تعادل — سؤال حاسم '+s.tieAttempt+'</h2><p>سؤال تخمين صعب مشترك، 30 ثانية لكل فريق. الأقرب يفوز بالبطولة بنقطة واحدة. عند تساوي المسافة ننتقل إلى سؤال آخر. لا جوكر ولا كشف للإجابة قبل تثبيت التخمينين.</p>'+F('كشف السؤال الحاسم','start'));break;}if(x.k==='L'){h+=P(heading()+`<p>${rules.L}</p><p class="gold">دور ${team(s.t)}</p>`+F('كشف السؤال','start'));break;}h+=P(heading()+`<p>${rules[x.k]}</p><p class="muted">الجوكر يضاعف الربح أو الخسارة لهذه الجولة.</p>`+T([0,1].map(t=>B((s.j[t]?'✓ ':'🃏 ')+team(t),'joker',t,s.j[t]?'selected':'',s.used[t])).join(''))+F('كشف التحدي','start'));break;case 'imageLoading':h+=P(heading()+'<p class="center">جاري تحميل الصورة… لن يبدأ الوقت قبل اكتمال التحميل.</p>');break;
+const B=(l,a,v='',c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`,F=(l,a,v='',c='primary',dis=false)=>B(l,a,v,'full '+c,dis),P=h=>`<div class="panel">${h}</div>`,T=h=>`<div class="two">${h}</div>`,three=h=>`<div class="three">${h}</div>`,head=()=>`<div class="row"><b class="gold">🏆 بطولة التحدي 5.5.9</b><span class="muted">${s.p==='end'?'النهائي':s.tie?'السؤال الحاسم '+s.tieAttempt:`الجولة ${s.i+1}/${s.plan.length}`}</span></div>`+T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}"><b>${team(t)}</b><div class="num">${s.score[t]}</div><span class="muted">🃏 ${s.used[t]?'مستعمل':'متاح'}</span></div>`).join(''))+`<div class="track" style="grid-template-columns:repeat(${s.plan.length},1fr)">${s.plan.map((_,i)=>`<i class="${i<s.i||s.p==='end'||s.tie?'done':i===s.i?'now':''}"></i>`).join('')}</div>`,heading=()=>`<div class="row"><h3>${labels[q().k]}</h3><span class="muted">${q().c}${s.alt?' • بديل':''}</span></div>`,key=a=>F(s.key?'إخفاء الجواب':'👁 جواب الحكم','key','','')+(s.key?`<div class="answer">${a}</div>`:''),turn=()=>`<p class="gold">دور ${team(s.t)}</p><p class="muted">الإجابة شفهياً وسراً للحكم.</p>`,timer=()=>P(`<div class="row"><div id="cup32clock" class="num">${left()} ث</div>${B(s.deadline?'⏸ إيقاف':s.started?'▶ استئناف':'▶ ابدأ الوقت','timer','','primary',left()===0)}</div><div class="bar"><i id="cup32bar" style="width:${left()/duration()*100}%;background:#6bc69a"></i></div>${left()===0?'<p class="muted">انتهى الوقت. ثبّت فقط الإجابات التي قيلت قبله.</p>':''}`),log=()=>P('<b>سجل النقاط</b>'+s.log.map(l=>`<div class="row"><span>${l.i+1}. ${labels[l.k]}</span><b>${sign(l.d[0])} | ${sign(l.d[1])}</b></div>`).join(''));
+function render(){if(s.p==='end'&&s.score[0]===s.score[1]&&Array.isArray(s.plan)&&s.plan.length){meta.archive=meta.archive.filter(x=>x.id!==s.id);startTiebreak()}persistNow();if(bankPrep){el.innerHTML=P('<h2 class="gold center">تجهيز بنك الصور للعمل دون إنترنت</h2><p>تفحص اللعبة الصور وتحفظ الناجحة على هذا الجهاز. لن تُكشف الصور أو تُستهلك الأسئلة.</p>'+notice()+F('إيقاف التجهيز','cancelBankPrep','',''));return;}if(view!=='play'){renderAdmin();return;}if(prepActive){el.innerHTML=P('<h2 class="gold center">تجهيز صور البطولة</h2><p class="center">نفحص الصور الأساسية والاحتياطية قبل اللعب، دون كشفها.</p>'+notice()+F('إلغاء التجهيز','cancelPrep','',''));return;}if(s.p==='setup'){el.innerHTML=`<div class="center"><h2 class="gold">🏆 بطولة جديدة 5.5.9</h2><p>14 جولة • 6 فقرات • اختيار حر للفرق</p></div>`+P(T([0,1].map(t=>B('الفريق '+(t+1),'active',t,(t?'orange':'blue')+(s.active===t?' selected':''))).join(''))+'<p class="muted">حدد الفريق ثم اختر أسماءه.</p>'+T(names().map((n,i)=>{let t=s.m[0].includes(n)?0:s.m[1].includes(n)?1:-1;return B(esc(n),'member',i,t===0?'blue':t===1?'orange':'')}).join('')))+P(T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}">${team(t)}</div>`).join(''))+F('ابدأ البطولة','launch','','primary',!s.m.every(m=>m.length))+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('مسح الاختيار','clear','','')+F('↻ استعادة يدوية','manual','','')+(s.manual?recovery():'')+F('إدارة بنك الأسئلة والإعدادات','manage','',''))+notice()+`<p class="muted">${persist?'الحفظ التلقائي مفعّل':'الحفظ الدائم غير متاح في هذه الواجهة'}</p>`;return}if(s.ask==='home'){el.innerHTML=head()+P('<h3>العودة إلى الصفحة الرئيسية؟</h3><p>ستنتهي البطولة الحالية دون اعتماد فائز. تبقى الأسئلة المضافة والإعدادات وأرشيف البطولات محفوظة، ويمكن اختيار فرق جديدة.</p>'+T(B('نعم، العودة','yes','','red')+B('إلغاء ومواصلة اللعب','cancel')));return;}let h=head()+F('⌂ العودة إلى الصفحة الرئيسية','home','',''),x=q();switch(s.p){case 'ready':if(x.k==='I'){h+=P(heading()+'<p>'+rules.I+'</p><p class="muted">اكتبوا الإجابتين سراً؛ يبدأ الوقت بعد تحميل الصورة.</p>'+F('ابدأ تحدي الصورة','start'));break;}if(x.k==='T'){h+=P('<h2 class="gold center">🤝 تعادل — سؤال حاسم '+s.tieAttempt+'</h2><p>سؤال تخمين صعب مشترك، 30 ثانية لكل فريق. الأقرب يفوز بالبطولة بنقطة واحدة. عند تساوي المسافة ننتقل إلى سؤال آخر. لا جوكر ولا كشف للإجابة قبل تثبيت التخمينين.</p>'+F('كشف السؤال الحاسم','start'));break;}if(x.k==='L'){h+=P(heading()+`<p>${rules.L}</p><p class="gold">دور ${team(s.t)}</p>`+F('كشف السؤال','start'));break;}h+=P(heading()+`<p>${rules[x.k]}</p><p class="muted">الجوكر يضاعف الربح أو الخسارة لهذه الجولة.</p>`+T([0,1].map(t=>B((s.j[t]?'✓ ':'🃏 ')+team(t),'joker',t,s.j[t]?'selected':'',s.used[t])).join(''))+F('كشف التحدي','start'));break;case 'imageLoading':h+=P(heading()+'<p class="center">جاري تحميل الصورة… لن يبدأ الوقت قبل اكتمال التحميل.</p>');break;
 case 'imageError':h+=P(heading()+'<p>تعذّر تحميل الصورة. لم تُحتسب أي نقاط ولم يُستهلك السؤال.</p>'+F('إعادة محاولة التحميل','imageRetry')+F(s.alt?'استبدال الصورة بصورة جديدة':'استخدام الصورة الاحتياطية','imageReplace','',''));break;
 case 'imagePlay':{
  const live=!!s.deadline&&left()>0;
