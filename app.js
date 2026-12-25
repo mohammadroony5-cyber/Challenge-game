@@ -44,28 +44,14 @@ const hardQuestion=x=>x.k==='fact'&&(x.difficulty!=null?Number(x.difficulty)>=7:
 const auctionPerson=x=>!!x.person&&!['cartoon','math','geo'].includes(auctionDomain(x));
 const repeatEligible=x=>x.k==='fact'&&(auctionDomain(x)==='geo'||auctionPerson(x));
 const restrictedHard=x=>hardQuestion(x)&&!repeatEligible(x);
+const recycleNames=new Set(["كاظم الساهر","جورج وسوف","ياس خضر","حسين نعمة","ناظم الغزالي","رحمة رياض","محمد عبد الجبار","سيف نبيل","ام كلثوم","عبد الحليم حافظ","نجوى كرم","هيفاء وهبي","اليسا","نانسي عجرم","شيرين عبد الوهاب","تامر حسني","عاصي الحلاني","حسين الجسمي","محمد عبده","عبد الله الرويشد","احلام","مايكل جاكسون","شاكيرا","شارلي شابلن","روان اتكينسون","جاكي شان","بروس لي","جيت لي","جان كلود فاندام","سيلفستر ستالون","ارنولد شوارزنيغر","توم كروز","براد بيت","ليوناردو دي كابريو","انجلينا جولي","اميتاب باتشان","شاه روخ خان","احمد زكي","نور الشريف","احمد حلمي","احمد السقا","يسرا","منى زكي","ايمن زيدان","منى واصف","بسام كوسا","حياة الفهد","نجيب محفوظ","نزار قباني","محمد مهدي الجواهري","مظفر النواب","عباس محمود العقاد","المتنبي","ويليام شكسبير","فيودور دوستويفسكي","ليوناردو دا فينشي","بابلو بيكاسو","زها حديد","محمد علي كلاي","مايك تايسون","يوسين بولت","رافائيل نادال","روجر فيدرر","نوفاك دجوكوفيتش","سيرينا ويليامز","مايكل جوردان","بيليه","دييغو مارادونا","ليونيل ميسي","زين الدين زيدان","رونالدو نازاريو","بيب غوارديولا","جوزيه مورينيو","يونس محمود","نشات اكرم","هوار ملا محمد","عدنان درجال","مؤيد البدري","نيكولا تسلا","بيل غيتس","مارك زوكربيرغ","ايلون ماسك","نابليون بونابرت","عمر المختار","عبد القادر الجزائري","تشي جيفارا","هارون الرشيد","ابو جعفر المنصور","جورج قرداحي","احمد البشير","نجاتي شاشماز","كيفانش تاتليتوغ","توبا بويوكستون","مراد علمدار","كريم العراقي","عبد الرزاق عبد الواحد","احمد راضي","زيدان اقبال","النجاشي","ابو النار","عادل عبد المهدي","اياد علاوي","ابراهيم الجعفري","حنان الفتلاوي","خميس الخنجر","احمد حسن البكر","عبد الكريم قاسم","خالد بن الوليد","ابو سفيان","بلال بن رباح الحبشي","البرت اينشتاين","اينشتاين","اسحاق نيوتن","توماس اديسون","الكسندر غراهام بيل","غراهام بيل","جبار اسماعيل الكاطع","محمود عبد الكريم","احمد رمضان","حسن نصر الله","علي خامنئي","حسين خامنئي","فائق زيدان","جابر بن حيان","كاظم اسماعيل الكاطع","ادولف هتلر","رجب طيب اردوغان","باراك اوباما","فلاديمير بوتين","حسني مبارك","عبد الفتاح السيسي","انجيلا ميركل","ايمانويل ماكرون","فولوديمير زيلينسكي","دونالد ترامب","جورج بوش الابن","هيلاري كلينتون","بول بريمر","كيم جونغ اون","الاميرة ديانا","الملكة اليزابيث الثانية","ياسر عرفات","معمر القذافي","بينيتو موسوليني","بنيامين نتنياهو","بابلو اسكوبار","اسامة بن لادن","ابو بكر البغدادي","روح الله الخميني","قاسم سليماني","عباس عراقجي","محمد الحلبوسي","مقتدى الصدر","علي السيستاني","محمد صادق الصدر","مصطفى سند","صدام حسين","رغد صدام حسين","محمد شياع السوداني","علي فالح الزيدي","قيس الخزعلي","هادي العامري","مشعان الجبوري","ابو مهدي المهندس","عبد الوهاب الساعدي","فاضل برواري","فائق الشيخ علي","غالب الشابندر","ابو درع (اسماعيل اللامي)","ابو طبر","شعلان ابو الجون","ابو القاسم الخوئي","علي بن ابي طالب","مالك الاشتر","ابو ذر الغفاري","عمر بن سعد بن ابي وقاص","الزبير بن العوام","معاوية بن ابي سفيان","شمر بن ذي الجوشن","عبد الرحمن بن ملجم","مسيلمة الكذاب","ابو لهب","وحشي بن حرب","حمزة بن عبد المطلب","هند بنت عتبة","مريم العذراء","بلقيس","عبد المهدي الكربلائي","احمد الصافي","ناصر الخليفي","خالد جاسم","مصطفى الاغا","عمو بابا","محمد ابو تريكة","عصام الحضري","عماد الحوسني","راضي شنيشل","علي حسين رحيمة","باسم عباس","عماد محمد","قصي منير","عبد الوهاب ابو الهيل","جورفان فييرا","علي الحبسي","كرار جاسم","فارس عوض","خليل البلوشي","رؤوف خليف","عصام الشوالي","حفيظ دراجي","حيدر زكي","مايكل شوماخر","روبرتو كارلوس","مايكل فيلبس","ليبرون جيمس","جون سينا","بيغ رامي","عمار الكوسوفي","الادعشري","فيفي عبدو","سعيد صالح","هاني رمزي","حسن حسني","ليلى علوي","سعاد حسني","يونس شلبي","سمية الخشاب","غادة عبد الرازق","قصي خولي","تيم حسن","اياد راضي","ميس كمر","علي فاضل","رضا طارش","احسان دعدوش","صادق الشمري","سحر عباس جميل","احمد ملا طلال","حيدر الحمداني","هشام الذهبي","سارية السواس","صابر الرباعي","سعد المجرد","حسام الرسام","تيسير السفير","محمد السالم","رياض احمد","رعد الناصري","سعدي الحلي","عنترة بن شداد","الخنساء","الفرزدق","زرقاء اليمامة","الزير سالم","نازك الملائكة","بدر شاكر السياب","لميعة عباس عمارة","علي الوردي","سمير صبيح","رياض الوادي","ايهاب المالكي","شهد الشمري","رنين تبوني","سيد سعيد الصافي","عبد الخالق المحنة","عريان السيد خلف","رحيم المالكي","صباح الهلالي","رسلي المالكي","الحسن بن الهيثم","عباس بن فرناس","الخوارزمي","عبد الباسط عبد الصمد","احمد الوائلي","مرتضى حرب","جوني ساينز","مايا خليفة","الينا انجل","جواد الشكرجي","امل طه","الاء حسين","بهجت الجبوري","منى سامي","ساجدة عبيد","سعدون الساعدي","رائد ابو فتيان","جابر الكاظمي","جبار رشيد","باسم الكربلائي","ياسر سامي","فرقد القزويني","مهند التركي","لميس","مستر بين","رامبو","علي الشريفي","نائل مظفر","اسماعيل قااني"]);
+const canRecycle=x=>x.k==='fact'&&(auctionDomain(x)==='geo'||(auctionPerson(x)&&recycleNames.has(norm(x.a))));
 const auctionEligible=x=>x.k==='fact'&&!restrictedHard(x)&&(!choiceCount(x)||(repeatEligible(x)&&hardQuestion(x)));
 function makePlan(){
  const seen=new Set(meta.seen),bank=allBank().filter(x=>!x.playExcluded),available=shuffle(bank.filter(x=>!seen.has(x.id))),taken=new Set();
- // Occasional reuse, exclusively geographical and non-cartoon personality facts.
- // At most two previously seen IDs may enter the whole plan (including reserves).
- // Exclude the last 100 shown IDs. Never clear or bypass the remaining seen history.
- const cooldown=new Set(meta.seen.slice(-100)),recycled=new Set();
- if(Math.random()<0.35){
-  const old=shuffle(bank.filter(x=>seen.has(x.id)&&!cooldown.has(x.id)&&repeatEligible(x)));
-  const freshGeo=available.filter(x=>auctionEligible(x)&&auctionDomain(x)==='geo').length;
-  const preferGeo=freshGeo<12||Math.random()<0.5;
-  const roles=[...old.filter(x=>(auctionDomain(x)==='geo')===preferGeo),...old.filter(x=>(auctionDomain(x)==='geo')!==preferGeo)];
-  // Select two with the same auction domain/role, difficulty band and format,
-  // preferably a usable auction pair. These IDs may also be drawn in wager/risk.
-  let pair=null;
-  for(const a of roles.filter(auctionEligible)){
-   const b=roles.find(v=>auctionEligible(v)&&v.id!==a.id&&norm(v.a)!==norm(a.a)&&norm(v.q)!==norm(a.q)&&auctionDomain(v)===auctionDomain(a)&&auctionPerson(v)===auctionPerson(a)&&hardQuestion(v)===hardQuestion(a)&&choiceCount(v)===choiceCount(a));
-   if(b){pair=[a,b];break;}
-  }
-  if(!pair&&roles.length)pair=roles.slice(0,2);
-  for(const x of pair||[]){recycled.add(x.id);available.unshift(x);}
- }
+ // Oldest last-used eligible fact, only as a shortage fallback.
+ const age=new Map(meta.seen.map((id,i)=>[id,i]));
+ const old=bank.filter(x=>seen.has(x.id)&&canRecycle(x)).sort((a,b)=>age.get(a.id)-age.get(b.id));
  // User-provided questions receive a modest temporary sampling boost, interleaved with the rest of the bank.
  const recentSource=x=>x.source==='user-2026-12-19'||x.source==='user-2026-12-20'||x.source==='user-2026-12-21'; const preferred=available.filter(recentSource), ordinary=available.filter(x=>!recentSource(x)), pool=[];
  while(preferred.length||ordinary.length){const usePreferred=preferred.length&&(!ordinary.length||Math.random()<0.18);pool.push((usePreferred?preferred:ordinary).pop());}
@@ -74,6 +60,7 @@ function makePlan(){
  function take(pred,fallback,answers=new Set()){
    let x=pool.find(v=>!taken.has(v.id)&&!answers.has(norm(v.a))&&pred(v));
    if(!x&&fallback)x=pool.find(v=>!taken.has(v.id)&&!answers.has(norm(v.a))&&fallback(v));
+   if(!x)x=old.find(v=>!taken.has(v.id)&&!answers.has(norm(v.a))&&(pred(v)||(fallback&&fallback(v))));
    if(!x)throw new Error('الأسئلة غير المستعملة لا تكفي لبطولة كاملة مع الاحتياط. أضف أسئلة جديدة أو أعد السماح بالأسئلة السابقة.');
    taken.add(x.id);answers.add(norm(x.a));return x;
  }
@@ -98,7 +85,18 @@ function makePlan(){
   return null;
  }
  function reservePair(pair,answers){for(const x of pair){taken.add(x.id);answers.add(norm(x.a));}return pair;}
- function takeRiskPair(prefer,answers){const pair=findRiskPair(prefer,answers,false);if(!pair)throw new Error('لا توجد أسئلة مغامرة متقاربة متوسطة كافية. أضف أسئلة جديدة أو أعد السماح بالأسئلة السابقة.');return reservePair(pair,answers);}
+ function takeRiskPair(prefer,answers){
+  let pair=findRiskPair(prefer,answers,false);
+  if(!pair){
+   const free=v=>facts(v)&&!restrictedHard(v)&&!taken.has(v.id)&&!answers.has(norm(v.a));
+   const fresh=pool.filter(free),older=old.filter(free);
+   const compatible=(a,b)=>a.id!==b.id&&norm(a.a)!==norm(b.a)&&norm(a.q)!==norm(b.q)&&a.c===b.c&&!!a.person===!!b.person&&hardQuestion(a)===hardQuestion(b)&&(a.level??5)===(b.level??5)&&choiceCount(a)===choiceCount(b)&&a.group===b.group&&riskShape(a)===riskShape(b)&&Math.abs(norm(a.q).length-norm(b.q).length)<=18;
+   for(const a of older){const b=fresh.find(v=>compatible(a,v));if(b){pair=[a,b];break;}}
+   if(!pair)for(const a of older){const b=older.find(v=>compatible(a,v));if(b){pair=[a,b];break;}}
+  }
+  if(!pair)throw new Error('لا توجد أسئلة مغامرة متقاربة كافية. أضف أسئلة جديدة أو أعد السماح بالأسئلة السابقة.');
+  return reservePair(pair,answers);
+ }
  // At most ONE designated round of difficult factual questions, including all possible reserves.
  // 85%: voluntary risk round; 10%: one shared wager question; 5%: no difficult facts.
  let hardRound=-1,hardWager=null,hardRisks=null;
@@ -127,27 +125,42 @@ function makePlan(){
  function auctionPair(remainingAuctions=1){
   const main=[],spare=[],usedMain=new Set(),usedSpare=new Set(),counts=new Map(),slots=[];
   const groups=new Map();
-  for(const x of pool){
+  for(const x of [...pool,...old]){
    if(!auctionEligible(x)||taken.has(x.id))continue;
    const d=auctionDomain(x);if(!groups.has(d))groups.set(d,[]);groups.get(d).push(x);
   }
   let priorityCount=0,newCount=0,geoCount=0,personCount=0;
-  function pairFor(d,role){
-   const g=groups.get(d)||[];
-   const free=g.filter(v=>!taken.has(v.id)&&(role==='person'?auctionPerson(v):role==='geo'?d==='geo'&&!auctionPerson(v):d!=='geo'&&!auctionPerson(v)));
-   if(free.length<2)return null;
-   const ranked=[...free].sort((a,b)=>{
-    const value=x=>(recycled.has(x.id)?4:0)+(priorityCount<2&&x.auctionPriority?2:0)+(newCount<2&&newBatch(x)?1:0);
+  function pairFor(d,role,allowOld=false){
+   const free=(groups.get(d)||[]).filter(v=>!taken.has(v.id)&&(role==='person'?auctionPerson(v):role==='geo'?d==='geo'&&!auctionPerson(v):d!=='geo'&&!auctionPerson(v)));
+   const fresh=free.filter(v=>!seen.has(v.id));
+   const older=allowOld?free.filter(v=>seen.has(v.id)).sort((a,b)=>age.get(a.id)-age.get(b.id)):[];
+   const compatible=(a,b)=>!usedMain.has(norm(a.a))&&!usedSpare.has(norm(b.a))&&a.id!==b.id&&norm(a.a)!==norm(b.a)&&norm(a.q)!==norm(b.q)&&hardQuestion(a)===hardQuestion(b)&&choiceCount(a)===choiceCount(b);
+   const ranked=[...fresh].sort((a,b)=>{
+    const value=x=>(priorityCount<2&&x.auctionPriority?2:0)+(newCount<2&&newBatch(x)?1:0);
     return value(b)-value(a);
    });
    for(const a of ranked){
-    if(usedMain.has(norm(a.a)))continue;
-    const candidates=free.filter(b=>!usedSpare.has(norm(b.a))&&b.id!==a.id&&norm(b.a)!==norm(a.a)&&norm(b.q)!==norm(a.q)&&hardQuestion(b)===hardQuestion(a)&&choiceCount(b)===choiceCount(a));
-    const same=candidates.find(b=>b.c===a.c&&!!b.person===!!a.person&&(b.level??5)===(a.level??5));
-    const level=candidates.find(b=>(b.level??5)===(a.level??5));
-    const b=same||level||candidates[0];
+    const candidates=fresh.filter(b=>compatible(a,b));
+    const b=candidates.find(v=>v.c===a.c&&!!v.person===!!a.person&&(v.level??5)===(a.level??5))||candidates.find(v=>(v.level??5)===(a.level??5))||candidates[0];
     if(b)return [a,b];
-   }return null;
+   }
+   for(const a of older){
+    const b=fresh.find(v=>compatible(a,v));if(b)return [a,b];
+    const c=fresh.find(v=>compatible(v,a));if(c)return [c,a];
+   }
+   for(const a of older){const b=older.find(v=>compatible(a,v));if(b)return [a,b];}
+   return null;
+  }
+  function personSlot(domains,allowOld=false,maxCount=1){
+   const ds=domains.filter(d=>!['geo','cartoon','math'].includes(d)&&(counts.get(d)||0)<maxCount);
+   for(const d of ds){const pair=pairFor(d,'person');if(pair)return {d,pair};}
+   if(!allowOld)return null;
+   const candidates=ds.map(d=>({d,pair:pairFor(d,'person',true)})).filter(v=>v.pair);
+   candidates.sort((a,b)=>{
+    const oldA=a.pair.filter(v=>seen.has(v.id)),oldB=b.pair.filter(v=>seen.has(v.id));
+    return oldA.length-oldB.length||Math.min(...oldA.map(v=>age.get(v.id)))-Math.min(...oldB.map(v=>age.get(v.id)));
+   });
+   return candidates[0]||null;
   }
   const domains=shuffle([...groups.keys()]);
   function addSlot(d,pair,role){
@@ -160,16 +173,16 @@ function makePlan(){
   // Two to four in total, normally three; at least one geography and one personality.
   const availableGeo=new Set((groups.get('geo')||[]).filter(v=>!taken.has(v.id)&&!auctionPerson(v)).map(v=>norm(v.a))).size;
   const geoTarget=1+(availableGeo>=2*(remainingAuctions+1)&&Math.random()<0.5?1:0),personTarget=1+(Math.random()<0.5?1:0);
-  for(let j=0;j<geoTarget;j++){const pair=pairFor('geo','geo');if(pair)addSlot('geo',pair,'geo');}
+  for(let j=0;j<geoTarget;j++){const pair=pairFor('geo','geo',true);if(pair)addSlot('geo',pair,'geo');}
   for(let j=0;j<personTarget;j++){
    const ordered=shuffle(domains).sort((a,b)=>(counts.get(a)||0)-(counts.get(b)||0));
-   for(const d of ordered){if(d==='geo'||d==='cartoon'||d==='math'||(counts.get(d)||0)>=1)continue;const pair=pairFor(d,'person');if(pair){addSlot(d,pair,'person');break;}}
+   const slot=personSlot(ordered,true);if(slot)addSlot(slot.d,slot.pair,'person');
   }
   // A preferred quota is not a launch requirement. If one of the two domains is
   // exhausted, use the other where possible, otherwise fill from general domains.
   if(geoCount+personCount<2){
    if(!personCount&&geoCount<2&&availableGeo>=2*(remainingAuctions+1)){
-    const pair=pairFor('geo','geo');if(pair)addSlot('geo',pair,'geo');
+    const pair=pairFor('geo','geo',true);if(pair)addSlot('geo',pair,'geo');
    }
    for(const d of shuffle(domains)){
     if(geoCount+personCount>=2)break;
@@ -185,12 +198,8 @@ function makePlan(){
    const pair=pairFor(d,'other');if(pair)addSlot(d,pair,'other');
   }
   // A depleted pool may use another geo/person slot within the same 2–4 quota.
-  if(main.length<10&&geoCount+personCount<4&&geoCount<2){const pair=pairFor('geo','geo');if(pair)addSlot('geo',pair,'geo');}
-  if(main.length<10)for(const d of domains){
-   if(main.length===10||geoCount+personCount>=4)break;
-   if(['geo','cartoon','math'].includes(d)||(counts.get(d)||0)>=2)continue;
-   const pair=pairFor(d,'person');if(pair)addSlot(d,pair,'person');
-  }
+  if(main.length<10&&geoCount+personCount<4&&geoCount<2){const pair=pairFor('geo','geo',true);if(pair)addSlot('geo',pair,'geo');}
+  while(main.length<10&&geoCount+personCount<4){const slot=personSlot(domains,true,2);if(!slot)break;addSlot(slot.d,slot.pair,'person');}
   if(main.length!==10)throw new Error('الأسئلة غير المستعملة لا تكفي لمزاد متنوع وعادل مع الاحتياط. أضف أسئلة أو أعد السماح بالأسئلة السابقة.');
   const order=shuffle(main.map((_,i)=>i));
   const make=items=>({k:'A',c:'ثقافة متنوعة — مزاد متوازن',q:'أجب عن أي تلميح من القائمة. لا تُحسب الإجابة المكررة.',l:order.map(i=>[esc(items[i].q),esc(items[i].a)]),ids:order.map(i=>items[i].id),domains:order.map(i=>slots[i])});
@@ -325,8 +334,8 @@ function startTiebreak(){
  s.alt=false;s.j=[false,false];s.t=(s.tieAttempt-1+(s.tieFirst??(s.tieFirst=Math.random()<0.5?0:1)))%2;s.raw=[null,null];s.g=[null,null];s.entered=[false,false];s.digits='';s.ask='';s.p='ready';clock();
 }
 function commit(){const d=delta(),tie=q().k==='T';s.score=s.score.map((v,t)=>v+d[t]);if(!tie)s.used=s.used.map((v,t)=>v||s.j[t]);s.log.push({i:tie?s.plan.length+(s.tieAttempt||1)-1:s.i,k:q().k,d});if(tie||s.i===s.plan.length-1){if(s.score[0]===s.score[1])startTiebreak();else finish()}else{s.i++;fresh()}}
-const B=(l,a,v='',c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`,F=(l,a,v='',c='primary',dis=false)=>B(l,a,v,'full '+c,dis),P=h=>`<div class="panel">${h}</div>`,T=h=>`<div class="two">${h}</div>`,three=h=>`<div class="three">${h}</div>`,head=()=>`<div class="row"><b class="gold">🏆 بطولة التحدي 5.5.9</b><span class="muted">${s.p==='end'?'النهائي':s.tie?'السؤال الحاسم '+s.tieAttempt:`الجولة ${s.i+1}/${s.plan.length}`}</span></div>`+T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}"><b>${team(t)}</b><div class="num">${s.score[t]}</div><span class="muted">🃏 ${s.used[t]?'مستعمل':'متاح'}</span></div>`).join(''))+`<div class="track" style="grid-template-columns:repeat(${s.plan.length},1fr)">${s.plan.map((_,i)=>`<i class="${i<s.i||s.p==='end'||s.tie?'done':i===s.i?'now':''}"></i>`).join('')}</div>`,heading=()=>`<div class="row"><h3>${labels[q().k]}</h3><span class="muted">${q().c}${s.alt?' • بديل':''}</span></div>`,key=a=>F(s.key?'إخفاء الجواب':'👁 جواب الحكم','key','','')+(s.key?`<div class="answer">${a}</div>`:''),turn=()=>`<p class="gold">دور ${team(s.t)}</p><p class="muted">الإجابة شفهياً وسراً للحكم.</p>`,timer=()=>P(`<div class="row"><div id="cup32clock" class="num">${left()} ث</div>${B(s.deadline?'⏸ إيقاف':s.started?'▶ استئناف':'▶ ابدأ الوقت','timer','','primary',left()===0)}</div><div class="bar"><i id="cup32bar" style="width:${left()/duration()*100}%;background:#6bc69a"></i></div>${left()===0?'<p class="muted">انتهى الوقت. ثبّت فقط الإجابات التي قيلت قبله.</p>':''}`),log=()=>P('<b>سجل النقاط</b>'+s.log.map(l=>`<div class="row"><span>${l.i+1}. ${labels[l.k]}</span><b>${sign(l.d[0])} | ${sign(l.d[1])}</b></div>`).join(''));
-function render(){if(s.p==='end'&&s.score[0]===s.score[1]&&Array.isArray(s.plan)&&s.plan.length){meta.archive=meta.archive.filter(x=>x.id!==s.id);startTiebreak()}persistNow();if(bankPrep){el.innerHTML=P('<h2 class="gold center">تجهيز بنك الصور للعمل دون إنترنت</h2><p>تفحص اللعبة الصور وتحفظ الناجحة على هذا الجهاز. لن تُكشف الصور أو تُستهلك الأسئلة.</p>'+notice()+F('إيقاف التجهيز','cancelBankPrep','',''));return;}if(view!=='play'){renderAdmin();return;}if(prepActive){el.innerHTML=P('<h2 class="gold center">تجهيز صور البطولة</h2><p class="center">نفحص الصور الأساسية والاحتياطية قبل اللعب، دون كشفها.</p>'+notice()+F('إلغاء التجهيز','cancelPrep','',''));return;}if(s.p==='setup'){el.innerHTML=`<div class="center"><h2 class="gold">🏆 بطولة جديدة 5.5.9</h2><p>14 جولة • 6 فقرات • اختيار حر للفرق</p></div>`+P(T([0,1].map(t=>B('الفريق '+(t+1),'active',t,(t?'orange':'blue')+(s.active===t?' selected':''))).join(''))+'<p class="muted">حدد الفريق ثم اختر أسماءه.</p>'+T(names().map((n,i)=>{let t=s.m[0].includes(n)?0:s.m[1].includes(n)?1:-1;return B(esc(n),'member',i,t===0?'blue':t===1?'orange':'')}).join('')))+P(T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}">${team(t)}</div>`).join(''))+F('ابدأ البطولة','launch','','primary',!s.m.every(m=>m.length))+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('مسح الاختيار','clear','','')+F('↻ استعادة يدوية','manual','','')+(s.manual?recovery():'')+F('إدارة بنك الأسئلة والإعدادات','manage','',''))+notice()+`<p class="muted">${persist?'الحفظ التلقائي مفعّل':'الحفظ الدائم غير متاح في هذه الواجهة'}</p>`;return}if(s.ask==='home'){el.innerHTML=head()+P('<h3>العودة إلى الصفحة الرئيسية؟</h3><p>ستنتهي البطولة الحالية دون اعتماد فائز. تبقى الأسئلة المضافة والإعدادات وأرشيف البطولات محفوظة، ويمكن اختيار فرق جديدة.</p>'+T(B('نعم، العودة','yes','','red')+B('إلغاء ومواصلة اللعب','cancel')));return;}let h=head()+F('⌂ العودة إلى الصفحة الرئيسية','home','',''),x=q();switch(s.p){case 'ready':if(x.k==='I'){h+=P(heading()+'<p>'+rules.I+'</p><p class="muted">اكتبوا الإجابتين سراً؛ يبدأ الوقت بعد تحميل الصورة.</p>'+F('ابدأ تحدي الصورة','start'));break;}if(x.k==='T'){h+=P('<h2 class="gold center">🤝 تعادل — سؤال حاسم '+s.tieAttempt+'</h2><p>سؤال تخمين صعب مشترك، 30 ثانية لكل فريق. الأقرب يفوز بالبطولة بنقطة واحدة. عند تساوي المسافة ننتقل إلى سؤال آخر. لا جوكر ولا كشف للإجابة قبل تثبيت التخمينين.</p>'+F('كشف السؤال الحاسم','start'));break;}if(x.k==='L'){h+=P(heading()+`<p>${rules.L}</p><p class="gold">دور ${team(s.t)}</p>`+F('كشف السؤال','start'));break;}h+=P(heading()+`<p>${rules[x.k]}</p><p class="muted">الجوكر يضاعف الربح أو الخسارة لهذه الجولة.</p>`+T([0,1].map(t=>B((s.j[t]?'✓ ':'🃏 ')+team(t),'joker',t,s.j[t]?'selected':'',s.used[t])).join(''))+F('كشف التحدي','start'));break;case 'imageLoading':h+=P(heading()+'<p class="center">جاري تحميل الصورة… لن يبدأ الوقت قبل اكتمال التحميل.</p>');break;
+const B=(l,a,v='',c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`,F=(l,a,v='',c='primary',dis=false)=>B(l,a,v,'full '+c,dis),P=h=>`<div class="panel">${h}</div>`,T=h=>`<div class="two">${h}</div>`,three=h=>`<div class="three">${h}</div>`,head=()=>`<div class="row"><b class="gold">🏆 بطولة التحدي 5.6.0</b><span class="muted">${s.p==='end'?'النهائي':s.tie?'السؤال الحاسم '+s.tieAttempt:`الجولة ${s.i+1}/${s.plan.length}`}</span></div>`+T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}"><b>${team(t)}</b><div class="num">${s.score[t]}</div><span class="muted">🃏 ${s.used[t]?'مستعمل':'متاح'}</span></div>`).join(''))+`<div class="track" style="grid-template-columns:repeat(${s.plan.length},1fr)">${s.plan.map((_,i)=>`<i class="${i<s.i||s.p==='end'||s.tie?'done':i===s.i?'now':''}"></i>`).join('')}</div>`,heading=()=>`<div class="row"><h3>${labels[q().k]}</h3><span class="muted">${q().c}${s.alt?' • بديل':''}</span></div>`,key=a=>F(s.key?'إخفاء الجواب':'👁 جواب الحكم','key','','')+(s.key?`<div class="answer">${a}</div>`:''),turn=()=>`<p class="gold">دور ${team(s.t)}</p><p class="muted">الإجابة شفهياً وسراً للحكم.</p>`,timer=()=>P(`<div class="row"><div id="cup32clock" class="num">${left()} ث</div>${B(s.deadline?'⏸ إيقاف':s.started?'▶ استئناف':'▶ ابدأ الوقت','timer','','primary',left()===0)}</div><div class="bar"><i id="cup32bar" style="width:${left()/duration()*100}%;background:#6bc69a"></i></div>${left()===0?'<p class="muted">انتهى الوقت. ثبّت فقط الإجابات التي قيلت قبله.</p>':''}`),log=()=>P('<b>سجل النقاط</b>'+s.log.map(l=>`<div class="row"><span>${l.i+1}. ${labels[l.k]}</span><b>${sign(l.d[0])} | ${sign(l.d[1])}</b></div>`).join(''));
+function render(){if(s.p==='end'&&s.score[0]===s.score[1]&&Array.isArray(s.plan)&&s.plan.length){meta.archive=meta.archive.filter(x=>x.id!==s.id);startTiebreak()}persistNow();if(bankPrep){el.innerHTML=P('<h2 class="gold center">تجهيز بنك الصور للعمل دون إنترنت</h2><p>تفحص اللعبة الصور وتحفظ الناجحة على هذا الجهاز. لن تُكشف الصور أو تُستهلك الأسئلة.</p>'+notice()+F('إيقاف التجهيز','cancelBankPrep','',''));return;}if(view!=='play'){renderAdmin();return;}if(prepActive){el.innerHTML=P('<h2 class="gold center">تجهيز صور البطولة</h2><p class="center">نفحص الصور الأساسية والاحتياطية قبل اللعب، دون كشفها.</p>'+notice()+F('إلغاء التجهيز','cancelPrep','',''));return;}if(s.p==='setup'){el.innerHTML=`<div class="center"><h2 class="gold">🏆 بطولة جديدة 5.6.0</h2><p>14 جولة • 6 فقرات • اختيار حر للفرق</p></div>`+P(T([0,1].map(t=>B('الفريق '+(t+1),'active',t,(t?'orange':'blue')+(s.active===t?' selected':''))).join(''))+'<p class="muted">حدد الفريق ثم اختر أسماءه.</p>'+T(names().map((n,i)=>{let t=s.m[0].includes(n)?0:s.m[1].includes(n)?1:-1;return B(esc(n),'member',i,t===0?'blue':t===1?'orange':'')}).join('')))+P(T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}">${team(t)}</div>`).join(''))+F('ابدأ البطولة','launch','','primary',!s.m.every(m=>m.length))+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('مسح الاختيار','clear','','')+F('↻ استعادة يدوية','manual','','')+(s.manual?recovery():'')+F('إدارة بنك الأسئلة والإعدادات','manage','',''))+notice()+`<p class="muted">${persist?'الحفظ التلقائي مفعّل':'الحفظ الدائم غير متاح في هذه الواجهة'}</p>`;return}if(s.ask==='home'){el.innerHTML=head()+P('<h3>العودة إلى الصفحة الرئيسية؟</h3><p>ستنتهي البطولة الحالية دون اعتماد فائز. تبقى الأسئلة المضافة والإعدادات وأرشيف البطولات محفوظة، ويمكن اختيار فرق جديدة.</p>'+T(B('نعم، العودة','yes','','red')+B('إلغاء ومواصلة اللعب','cancel')));return;}let h=head()+F('⌂ العودة إلى الصفحة الرئيسية','home','',''),x=q();switch(s.p){case 'ready':if(x.k==='I'){h+=P(heading()+'<p>'+rules.I+'</p><p class="muted">اكتبوا الإجابتين سراً؛ يبدأ الوقت بعد تحميل الصورة.</p>'+F('ابدأ تحدي الصورة','start'));break;}if(x.k==='T'){h+=P('<h2 class="gold center">🤝 تعادل — سؤال حاسم '+s.tieAttempt+'</h2><p>سؤال تخمين صعب مشترك، 30 ثانية لكل فريق. الأقرب يفوز بالبطولة بنقطة واحدة. عند تساوي المسافة ننتقل إلى سؤال آخر. لا جوكر ولا كشف للإجابة قبل تثبيت التخمينين.</p>'+F('كشف السؤال الحاسم','start'));break;}if(x.k==='L'){h+=P(heading()+`<p>${rules.L}</p><p class="gold">دور ${team(s.t)}</p>`+F('كشف السؤال','start'));break;}h+=P(heading()+`<p>${rules[x.k]}</p><p class="muted">الجوكر يضاعف الربح أو الخسارة لهذه الجولة.</p>`+T([0,1].map(t=>B((s.j[t]?'✓ ':'🃏 ')+team(t),'joker',t,s.j[t]?'selected':'',s.used[t])).join(''))+F('كشف التحدي','start'));break;case 'imageLoading':h+=P(heading()+'<p class="center">جاري تحميل الصورة… لن يبدأ الوقت قبل اكتمال التحميل.</p>');break;
 case 'imageError':h+=P(heading()+'<p>تعذّر تحميل الصورة. لم تُحتسب أي نقاط ولم يُستهلك السؤال.</p>'+F('إعادة محاولة التحميل','imageRetry')+F(s.alt?'استبدال الصورة بصورة جديدة':'استخدام الصورة الاحتياطية','imageReplace','',''));break;
 case 'imagePlay':{
  const live=!!s.deadline&&left()>0;
