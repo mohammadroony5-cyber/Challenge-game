@@ -68,6 +68,26 @@ function duelPair(){
  const b=fresh.find(fit)||fresh[0]||old.find(fit)||old[0];
  return [cp(a),cp(b)];
 }
+const PICTURE_WEIGHTS={global:10,car:10,chem:5,land:20,animal:20,symbol:15,food:10,tool:5,art:5};
+const PICTURE_LABELS={flag:'أعلام الدول',global:'الماركات العالمية والتطبيقات',car:'ماركات السيارات',chem:'الرموز الكيميائية',land:'المعالم',animal:'الحيوانات والطيور',symbol:'الرموز والإشارات العامة',food:'الأطعمة والفواكه',tool:'الأدوات والأجهزة',art:'الأعمال الفنية'};
+function pictureCategory(x){
+ if(!x||x.k!=='I'||x.listedPerson||x.group==='person')return null;
+ if(['techlogo','sportlogo'].includes(x.group))return 'global';
+ if(x.group==='brand')return 'car';
+ if(x.group==='bird')return 'animal';
+ return ['flag','chem','land','animal','symbol','food','tool','art'].includes(x.group)?x.group:null;
+}
+function pictureOrder(items){
+ const age=new Map(meta.seen.map((id,i)=>[id,i]));
+ return [...shuffle(items.filter(x=>!age.has(x.id))),...items.filter(x=>age.has(x.id)).sort((a,b)=>age.get(a.id)-age.get(b.id))];
+}
+function weightedPicturePair(items){
+ const groups=Object.keys(PICTURE_WEIGHTS).map(k=>({k,w:PICTURE_WEIGHTS[k],items:items.filter(x=>pictureCategory(x)===k)})).filter(g=>g.items.length>=2);
+ if(!groups.length)return null;
+ let r=Math.random()*groups.reduce((n,g)=>n+g.w,0),g=groups[groups.length-1];
+ for(const v of groups){r-=v.w;if(r<0){g=v;break;}}
+ return g.items.slice(0,2);
+}
 function makePlan(){
  const seen=new Set(meta.seen),bank=allBank().filter(x=>!x.playExcluded),available=shuffle(bank.filter(x=>!seen.has(x.id))),taken=new Set();
  // Oldest last-used eligible fact, only as a shortage fallback.
@@ -265,27 +285,11 @@ function makePlan(){
  const selected=shuffle([...shuffle(chosenGroup.filter(x=>!seen.has(x.id))),...chosenGroup.filter(x=>seen.has(x.id)).sort((a,b)=>age.get(a.id)-age.get(b.id))].slice(0,4));
  const lpack=x=>({k:'L',c:esc(x.c),q:esc(x.q),l:lastList(x).map(esc),...(x.lastTarget!=null?{lastTarget:x.lastTarget}:{}),ids:[x.id],fairGroup:x.lastFairGroup,level:x.level??6,lastType:x.lastType});
  base.splice(4,0,selected.slice(0,2).map(lpack));base.splice(9,0,selected.slice(2,4).map(lpack));
- const allPictures=(window.IMAGE_BANK||[]).filter(x=>!offlineNow()||cachedPicture(x));
- const pictures=[...shuffle(allPictures.filter(x=>!seen.has(x.id))),...allPictures.filter(x=>seen.has(x.id)).sort((a,b)=>age.get(a.id)-age.get(b.id))];
- const listed=pictures.filter(x=>x.listedPerson===true&&x.group==='person');
- if(listed.length<3)throw new Error(offlineNow()?'تحتاج البطولة ثلاث صور شخصيات معتمدة محفوظة على الجهاز. اتصل بالإنترنت وجهّز بنك الصور من الإعدادات.':'تحتاج البطولة ثلاث صور شخصيات معتمدة (أساسية واحتياطيتان).');
- if(pictures.length<4||pictures.filter(x=>!x.listedPerson).length<1)throw new Error('بنك الصورة المجهولة لا يكفي لجولتين واحتياطهما.');
- // Exactly one guaranteed listed-person primary, plus two diverse general primaries.
- // All three reserves are exclusively approved-list people.
- const selectedPeople=shuffle(listed.slice(0,3));
- const reservedIds=new Set(selectedPeople.map(x=>x.id));
- const remaining=pictures.filter(x=>!reservedIds.has(x.id));
- const primary=[selectedPeople[0]],usedGroups=new Set(['person']);
- for(let i=0;i<1;i++){
-  const general=remaining.filter(x=>!x.listedPerson);
-  const rich=general.filter(x=>!usedGroups.has(x.group)&&!['flag','chem','symbol'].includes(x.group));
-  const fresh=general.filter(x=>!seen.has(x.id));
-  const v=(i===0?fresh.find(x=>rich.includes(x)):null)||fresh.find(x=>!usedGroups.has(x.group))||fresh[0]||(i===0?rich[0]:null)||general.find(x=>!usedGroups.has(x.group))||general[0];
-  if(!v)throw new Error('بنك الصورة المجهولة غير المستعمل لا يكفي.');
-  remaining.splice(remaining.indexOf(v),1);primary.push(v);usedGroups.add(v.group);
- }
- const picPairs=shuffle(primary).map((v,i)=>[v,selectedPeople[i+1]]);
- base.splice(3,0,picPairs[0]);base.splice(8,0,duelPair());base.splice(12,0,picPairs[1]);return base;
+ const pictures=pictureOrder((window.IMAGE_BANK||[]).filter(x=>pictureCategory(x)&&(!offlineNow()||cachedPicture(x))));
+ const flags=pictures.filter(x=>pictureCategory(x)==='flag');
+ const general=weightedPicturePair(pictures);
+ if(flags.length<2||!general)throw new Error('تحتاج البطولة علمين وصورتين متنوعتين متكافئتين. عند اللعب دون إنترنت جهّز بنك الصور من الإعدادات.');
+ base.splice(3,0,flags.slice(0,2));base.splice(8,0,duelPair());base.splice(12,0,general);return base;
 }
 function markSeen(values=q().k==='D'?q().ids.slice(0,1):q().ids){
  if(!meta.shownGame||meta.shownGame.id!==s.id)meta.shownGame={id:s.id,ids:[]};
@@ -324,7 +328,9 @@ async function refreshPhotoCache(){try{if(typeof caches==='undefined')return;con
 function forgetPhotoUrl(url){if(!/^https:\/\//.test(url||''))return;photoCacheUrls.delete(url);try{navigator.serviceWorker?.controller?.postMessage({type:'evict-picture',url});}catch(e){}}
 function bestImageUrls(x){const urls=imageUrls(x);return [...urls.filter(u=>u.startsWith('data:')||photoCacheUrls.has(u)),...urls.filter(u=>!u.startsWith('data:')&&!photoCacheUrls.has(u))];}
 
-function approvedPicture(x){return !!x&&x.k==='I'&&(window.IMAGE_BANK||[]).some(v=>v.id===x.id&&v.listedPerson===true&&v.group==='person');}
+function roundPictureType(plan,index){return plan.slice(0,index).some(r=>r[0].k==='I')?'general':'flag';}
+function fitsPictureRound(x,plan,index){const cat=pictureCategory(x);return !!cat&&(roundPictureType(plan,index)==='flag'?cat==='flag':cat!=='flag');}
+function approvedPicture(x){const canonical=(window.IMAGE_BANK||[]).find(v=>v.id===x?.id);return !!canonical&&fitsPictureRound(canonical,s.plan,s.i)&&pictureCategory(canonical)===pictureCategory(s.plan[s.i][0]);}
 function loadPicture(resume=false){
  const current=q(), state=s, token=++pictureLoadToken, round=s.i, alt=s.alt;
  const canonical=(window.IMAGE_BANK||[]).find(v=>v.id===current.id);
@@ -369,11 +375,12 @@ function mountPicture(){
  slot.appendChild(picture);
 }
 function endPicture(){pause();s.sec=0;s.p='imageJudge';s.imageReveal=false;}
-function replacePicture(){const reserved=new Set(s.plan.flat().flatMap(x=>x.ids||[]));const used=new Set(meta.seen);
- const already=new Set(meta.shownGame?.id===s.id?meta.shownGame.ids:[]),age=new Map(meta.seen.map((id,i)=>[id,i]));
- const candidates=shuffle((window.IMAGE_BANK||[]).filter(x=>x.listedPerson===true&&x.group==='person'&&!already.has(x.id)&&!reserved.has(x.id)&&(!offlineNow()||cachedPicture(x)))).sort((a,b)=>Number(used.has(a.id))-Number(used.has(b.id))||(used.has(a.id)?age.get(a.id)-age.get(b.id):Number(cachedPicture(b))-Number(cachedPicture(a))));
- if(!candidates.length){message='لا توجد صور شخصيات احتياطية جديدة من القائمة المعتمدة؛ أعد محاولة التحميل.';return;}
- s.plan[s.i][1]=candidates.find(x=>x.group===q().group)||candidates[0];fresh(true);message='';
+function replacePicture(){
+ const reserved=new Set(s.plan.flat().flatMap(x=>x.ids||[])),already=new Set(meta.shownGame?.id===s.id?meta.shownGame.ids:[]);
+ const cat=pictureCategory(s.plan[s.i][0]);
+ const candidates=pictureOrder((window.IMAGE_BANK||[]).filter(x=>fitsPictureRound(x,s.plan,s.i)&&pictureCategory(x)===cat&&!already.has(x.id)&&!reserved.has(x.id)&&(!offlineNow()||cachedPicture(x))));
+ if(!candidates.length){message='لا توجد صورة بديلة من نفس الفئة؛ أعد محاولة تحميل الصورة الحالية.';s.ask='';return;}
+ s.plan[s.i][1]=candidates[0];fresh(true);message='';
 }
 function pictureAnswer(x){return '<div class="answer"><p class="muted">الإجابة الأساسية</p><h3>'+esc(x.a)+'</h3><p><b>الإجابات البديلة المقبولة:</b> '+(x.alt.length?x.alt.map(esc).join(' • '):'الاسم الصحيح ومرادفاته الإملائية')+'</p><p class="muted">كل إجابة مقبولة = 3 نقاط. التلميح لا يغير النتيجة.</p>'+(/^https:\/\//.test(x.source)?'<a class="muted" href="'+esc(x.source)+'" target="_blank" rel="noopener noreferrer">مصدر الصورة والترخيص</a>'+(x.credit?'<p class="muted">'+esc(x.credit)+'</p>':''):'<p class="muted">'+esc(x.source)+'</p>')+'</div>';}
 function pictureMedia(x){return '<div id="unknownPictureSlot"></div>';}
@@ -420,8 +427,8 @@ function startTiebreak(){
  s.alt=false;s.j=[false,false];s.t=(s.tieAttempt-1+(s.tieFirst??(s.tieFirst=Math.random()<0.5?0:1)))%2;s.raw=[null,null];s.g=[null,null];s.entered=[false,false];s.digits='';s.ask='';s.p='ready';clock();
 }
 function commit(){learnRound();const d=delta(),tie=q().k==='T';s.score=s.score.map((v,t)=>v+d[t]);if(!tie)s.used=s.used.map((v,t)=>v||s.j[t]);s.log.push({i:tie?s.plan.length+(s.tieAttempt||1)-1:s.i,k:q().k,d});if(tie||s.i===s.plan.length-1){if(s.score[0]===s.score[1])startTiebreak();else finish()}else{s.i++;fresh()}}
-const B=(l,a,v='',c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`,F=(l,a,v='',c='primary',dis=false)=>B(l,a,v,'full '+c,dis),P=h=>`<div class="panel">${h}</div>`,T=h=>`<div class="two">${h}</div>`,three=h=>`<div class="three">${h}</div>`,head=()=>`<div class="row"><b class="gold">🏆 بطولة التحدي 5.9.1</b><span class="muted">${s.p==='end'?'النهائي':s.tie?'السؤال الحاسم '+s.tieAttempt:`الجولة ${s.i+1}/${s.plan.length}`}</span></div>`+T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}"><b>${team(t)}</b><div class="num">${s.score[t]}</div><span class="muted">🃏 ${s.used[t]?'مستعمل':'متاح'}</span></div>`).join(''))+`<div class="track" style="grid-template-columns:repeat(${s.plan.length},1fr)">${s.plan.map((_,i)=>`<i class="${i<s.i||s.p==='end'||s.tie?'done':i===s.i?'now':''}"></i>`).join('')}</div>`,heading=()=>`<div class="row"><h3>${labels[q().k]}</h3><span class="muted">${q().c}${s.alt?' • بديل':''}</span></div>`,key=a=>F(s.key?'إخفاء الجواب':'👁 جواب الحكم','key','','')+(s.key?`<div class="answer">${a}</div>`:''),turn=()=>`<p class="gold">دور ${team(s.t)}</p><p class="muted">الإجابة شفهياً وسراً للحكم.</p>`,timer=()=>P(`<div class="row"><div id="cup32clock" class="num">${left()} ث</div>${B(s.deadline?'⏸ إيقاف':s.started?'▶ استئناف':'▶ ابدأ الوقت','timer','','primary',left()===0)}</div><div class="bar"><i id="cup32bar" style="width:${left()/duration()*100}%;background:#6bc69a"></i></div>${left()===0?'<p class="muted">انتهى الوقت. ثبّت فقط الإجابات التي قيلت قبله.</p>':''}`),log=()=>P('<b>سجل النقاط</b>'+s.log.map(l=>`<div class="row"><span>${l.i+1}. ${labels[l.k]}</span><b>${sign(l.d[0])} | ${sign(l.d[1])}</b></div>`).join(''));
-function render(){if(s.p==='end'&&s.score[0]===s.score[1]&&Array.isArray(s.plan)&&s.plan.length){meta.archive=meta.archive.filter(x=>x.id!==s.id);startTiebreak()}persistNow();if(bankPrep){el.innerHTML=P('<h2 class="gold center">تجهيز بنك الصور للعمل دون إنترنت</h2><p>تفحص اللعبة الصور وتحفظ الناجحة على هذا الجهاز. لن تُكشف الصور أو تُستهلك الأسئلة.</p>'+notice()+F('إيقاف التجهيز','cancelBankPrep','',''));return;}if(view!=='play'){renderAdmin();return;}if(prepActive){el.innerHTML=P('<h2 class="gold center">تجهيز صور البطولة</h2><p class="center">نفحص الصور الأساسية والاحتياطية قبل اللعب، دون كشفها.</p>'+notice()+F('إلغاء التجهيز','cancelPrep','',''));return;}if(s.p==='setup'){el.innerHTML=`<div class="center"><h2 class="gold">🏆 بطولة جديدة 5.9.1</h2><p>14 جولة • 7 فقرات • اختيار حر للفرق</p></div>`+P(T([0,1].map(t=>B('الفريق '+(t+1),'active',t,(t?'orange':'blue')+(s.active===t?' selected':''))).join(''))+'<p class="muted">حدد الفريق ثم اختر أسماءه.</p>'+T(names().map((n,i)=>{let t=s.m[0].includes(n)?0:s.m[1].includes(n)?1:-1;return B(esc(n),'member',i,t===0?'blue':t===1?'orange':'')}).join('')))+P(T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}">${team(t)}</div>`).join(''))+F('ابدأ البطولة','launch','','primary',!s.m.every(m=>m.length))+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('مسح الاختيار','clear','','')+F('↻ استعادة يدوية','manual','','')+(s.manual?recovery():'')+F('إدارة بنك الأسئلة والإعدادات','manage','',''))+notice()+`<p class="muted">${persist?'الحفظ التلقائي مفعّل':'الحفظ الدائم غير متاح في هذه الواجهة'}</p>`;return}if(s.ask==='home'){el.innerHTML=head()+P('<h3>العودة إلى الصفحة الرئيسية؟</h3><p>ستنتهي البطولة الحالية دون اعتماد فائز. تبقى الأسئلة المضافة والإعدادات وأرشيف البطولات محفوظة، ويمكن اختيار فرق جديدة.</p>'+T(B('نعم، العودة','yes','','red')+B('إلغاء ومواصلة اللعب','cancel')));return;}let h=head()+F('⌂ العودة إلى الصفحة الرئيسية','home','',''),x=q();switch(s.p){case 'ready':if(x.k==='V'){h+=P(heading()+'<p>'+rules.V+'</p>'+F('كشف سؤال المواجهة واختيار البادئ','start'));break;}if(x.k==='I'){h+=P(heading()+'<p>'+rules.I+'</p><p class="muted">اكتبوا الإجابتين سراً؛ يبدأ الوقت بعد تحميل الصورة.</p>'+F('ابدأ تحدي الصورة','start'));break;}if(x.k==='T'){h+=P('<h2 class="gold center">🤝 تعادل — سؤال حاسم '+s.tieAttempt+'</h2><p>سؤال تخمين صعب مشترك، 30 ثانية لكل فريق. الأقرب يفوز بالبطولة بنقطة واحدة. عند تساوي المسافة ننتقل إلى سؤال آخر. لا جوكر ولا كشف للإجابة قبل تثبيت التخمينين.</p>'+F('كشف السؤال الحاسم','start'));break;}if(x.k==='L'){h+=P(heading()+`<p>${rules.L}</p><p class="gold">دور ${team(s.t)}</p>`+F('كشف السؤال','start'));break;}h+=P(heading()+`<p>${rules[x.k]}</p><p class="muted">الجوكر يضاعف الربح أو الخسارة لهذه الجولة.</p>`+T([0,1].map(t=>B((s.j[t]?'✓ ':'🃏 ')+team(t),'joker',t,s.j[t]?'selected':'',s.used[t])).join(''))+F('كشف التحدي','start'));break;case 'imageLoading':h+=P(heading()+'<p class="center">جاري تحميل الصورة… لن يبدأ الوقت قبل اكتمال التحميل.</p>');break;
+const B=(l,a,v='',c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`,F=(l,a,v='',c='primary',dis=false)=>B(l,a,v,'full '+c,dis),P=h=>`<div class="panel">${h}</div>`,T=h=>`<div class="two">${h}</div>`,three=h=>`<div class="three">${h}</div>`,head=()=>`<div class="row"><b class="gold">🏆 بطولة التحدي 5.9.2</b><span class="muted">${s.p==='end'?'النهائي':s.tie?'السؤال الحاسم '+s.tieAttempt:`الجولة ${s.i+1}/${s.plan.length}`}</span></div>`+T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}"><b>${team(t)}</b><div class="num">${s.score[t]}</div><span class="muted">🃏 ${s.used[t]?'مستعمل':'متاح'}</span></div>`).join(''))+`<div class="track" style="grid-template-columns:repeat(${s.plan.length},1fr)">${s.plan.map((_,i)=>`<i class="${i<s.i||s.p==='end'||s.tie?'done':i===s.i?'now':''}"></i>`).join('')}</div>`,heading=()=>`<div class="row"><h3>${labels[q().k]}</h3><span class="muted">${q().c}${s.alt?' • بديل':''}</span></div>`,key=a=>F(s.key?'إخفاء الجواب':'👁 جواب الحكم','key','','')+(s.key?`<div class="answer">${a}</div>`:''),turn=()=>`<p class="gold">دور ${team(s.t)}</p><p class="muted">الإجابة شفهياً وسراً للحكم.</p>`,timer=()=>P(`<div class="row"><div id="cup32clock" class="num">${left()} ث</div>${B(s.deadline?'⏸ إيقاف':s.started?'▶ استئناف':'▶ ابدأ الوقت','timer','','primary',left()===0)}</div><div class="bar"><i id="cup32bar" style="width:${left()/duration()*100}%;background:#6bc69a"></i></div>${left()===0?'<p class="muted">انتهى الوقت. ثبّت فقط الإجابات التي قيلت قبله.</p>':''}`),log=()=>P('<b>سجل النقاط</b>'+s.log.map(l=>`<div class="row"><span>${l.i+1}. ${labels[l.k]}</span><b>${sign(l.d[0])} | ${sign(l.d[1])}</b></div>`).join(''));
+function render(){if(s.p==='end'&&s.score[0]===s.score[1]&&Array.isArray(s.plan)&&s.plan.length){meta.archive=meta.archive.filter(x=>x.id!==s.id);startTiebreak()}persistNow();if(bankPrep){el.innerHTML=P('<h2 class="gold center">تجهيز بنك الصور للعمل دون إنترنت</h2><p>تفحص اللعبة الصور وتحفظ الناجحة على هذا الجهاز. لن تُكشف الصور أو تُستهلك الأسئلة.</p>'+notice()+F('إيقاف التجهيز','cancelBankPrep','',''));return;}if(view!=='play'){renderAdmin();return;}if(prepActive){el.innerHTML=P('<h2 class="gold center">تجهيز صور البطولة</h2><p class="center">نفحص الصور الأساسية والاحتياطية قبل اللعب، دون كشفها.</p>'+notice()+F('إلغاء التجهيز','cancelPrep','',''));return;}if(s.p==='setup'){el.innerHTML=`<div class="center"><h2 class="gold">🏆 بطولة جديدة 5.9.2</h2><p>14 جولة • 7 فقرات • اختيار حر للفرق</p></div>`+P(T([0,1].map(t=>B('الفريق '+(t+1),'active',t,(t?'orange':'blue')+(s.active===t?' selected':''))).join(''))+'<p class="muted">حدد الفريق ثم اختر أسماءه.</p>'+T(names().map((n,i)=>{let t=s.m[0].includes(n)?0:s.m[1].includes(n)?1:-1;return B(esc(n),'member',i,t===0?'blue':t===1?'orange':'')}).join('')))+P(T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}">${team(t)}</div>`).join(''))+F('ابدأ البطولة','launch','','primary',!s.m.every(m=>m.length))+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('مسح الاختيار','clear','','')+F('↻ استعادة يدوية','manual','','')+(s.manual?recovery():'')+F('إدارة بنك الأسئلة والإعدادات','manage','',''))+notice()+`<p class="muted">${persist?'الحفظ التلقائي مفعّل':'الحفظ الدائم غير متاح في هذه الواجهة'}</p>`;return}if(s.ask==='home'){el.innerHTML=head()+P('<h3>العودة إلى الصفحة الرئيسية؟</h3><p>ستنتهي البطولة الحالية دون اعتماد فائز. تبقى الأسئلة المضافة والإعدادات وأرشيف البطولات محفوظة، ويمكن اختيار فرق جديدة.</p>'+T(B('نعم، العودة','yes','','red')+B('إلغاء ومواصلة اللعب','cancel')));return;}let h=head()+F('⌂ العودة إلى الصفحة الرئيسية','home','',''),x=q();switch(s.p){case 'ready':if(x.k==='V'){h+=P(heading()+'<p>'+rules.V+'</p>'+F('كشف سؤال المواجهة واختيار البادئ','start'));break;}if(x.k==='I'){h+=P(heading()+'<p>'+rules.I+'</p><p class="muted">اكتبوا الإجابتين سراً؛ يبدأ الوقت بعد تحميل الصورة.</p>'+F('ابدأ تحدي الصورة','start'));break;}if(x.k==='T'){h+=P('<h2 class="gold center">🤝 تعادل — سؤال حاسم '+s.tieAttempt+'</h2><p>سؤال تخمين صعب مشترك، 30 ثانية لكل فريق. الأقرب يفوز بالبطولة بنقطة واحدة. عند تساوي المسافة ننتقل إلى سؤال آخر. لا جوكر ولا كشف للإجابة قبل تثبيت التخمينين.</p>'+F('كشف السؤال الحاسم','start'));break;}if(x.k==='L'){h+=P(heading()+`<p>${rules.L}</p><p class="gold">دور ${team(s.t)}</p>`+F('كشف السؤال','start'));break;}h+=P(heading()+`<p>${rules[x.k]}</p><p class="muted">الجوكر يضاعف الربح أو الخسارة لهذه الجولة.</p>`+T([0,1].map(t=>B((s.j[t]?'✓ ':'🃏 ')+team(t),'joker',t,s.j[t]?'selected':'',s.used[t])).join(''))+F('كشف التحدي','start'));break;case 'imageLoading':h+=P(heading()+'<p class="center">جاري تحميل الصورة… لن يبدأ الوقت قبل اكتمال التحميل.</p>');break;
 case 'imageError':h+=P(heading()+'<p>تعذّر تحميل الصورة. لم تُحتسب أي نقاط ولم يُستهلك السؤال.</p>'+F('إعادة محاولة التحميل','imageRetry')+F(s.alt?'استبدال الصورة بصورة جديدة':'استخدام الصورة الاحتياطية','imageReplace','',''));break;
 case 'imagePlay':{
  const live=!!s.deadline&&left()>0;
@@ -462,42 +469,47 @@ function checkPicture(x,alive=()=>true){
  });
 }
 async function preparePlanPictures(plan,alive=()=>true,progress=()=>{}){
- const positions=[];
- for(let i=0;i<plan.length;i++)if(plan[i][0].k==='I')for(let j=0;j<2;j++)positions.push([i,j]);
- if(![4,6].includes(positions.length))throw new Error('عدد صور البطولة غير صالح.');
- const age=new Map(meta.seen.map((id,i)=>[id,i]));
- const available=shuffle((window.IMAGE_BANK||[]).filter(x=>!offlineNow()||cachedPicture(x)));
- const chosen=new Set(plan.flat().flatMap(x=>x.ids||[])),failed=new Set(),assets=new Map();
- let complete=0;
- const accept=(x,p)=>{assets.set(x.id,p);complete++;progress(complete,positions.length);};
- // Check all six slots, in two batches, using the actual browser's image decoder.
- const pending=[];
- for(let start=0;start<positions.length;start+=3){
-  const batch=positions.slice(start,start+3);
-  const results=await Promise.all(batch.map(async ([i,j])=>{const x=plan[i][j];return {i,j,x,p:await checkPicture(x,alive)};}));
+ const positions=plan.map((r,i)=>r[0].k==='I'?i:-1).filter(i=>i>=0);
+ if(positions.length!==2)throw new Error('عدد جولات الصورة المجهولة غير صالح.');
+ const available=pictureOrder((window.IMAGE_BANK||[]).filter(x=>pictureCategory(x)&&(!offlineNow()||cachedPicture(x))));
+ const chosen=new Set(plan.flat().flatMap(x=>x.ids||[])),failed=new Set(),assets=new Map(),decoded=new Map();
+ async function verify(x){
   if(!alive())throw new Error('أُلغي تجهيز الصور.');
-  for(const r of results){if(r.p)accept(r.x,r.p);else{failed.add(r.x.id);pending.push(r);}}
+  if(failed.has(x.id))return null;
+  if(decoded.has(x.id))return decoded.get(x.id);
+  const p=await checkPicture(x,alive);
+  if(!alive())throw new Error('أُلغي تجهيز الصور.');
+  if(p)decoded.set(x.id,p);else failed.add(x.id);
+  return p;
  }
- // Replace failed images without changing the approved-person quota or duplicating a question.
- for(const {i,j,x} of pending){
-  const listed=j===1||x.listedPerson===true;
-  const otherGroups=new Set(plan.filter((r,k)=>k!==i&&r[0].k==='I').map(r=>r[0].group));
-  const eligible=available.filter(v=>!chosen.has(v.id)&&!failed.has(v.id)&&(listed?v.listedPerson===true&&v.group==='person':!v.listedPerson));
-  // Prefer matching category; otherwise preserve distinct primary categories if possible.
-  const ordered=listed?eligible:[...eligible.filter(v=>v.group===x.group),...eligible.filter(v=>v.group!==x.group&&!otherGroups.has(v.group)),...eligible.filter(v=>v.group!==x.group&&otherGroups.has(v.group))];
-  ordered.sort((a,b)=>Number(age.has(a.id))-Number(age.has(b.id))||(age.has(a.id)?age.get(a.id)-age.get(b.id):Number(cachedPicture(b))-Number(cachedPicture(a))));
-  let found=false;
-  // Bounded attempts; if the network is unavailable, never start a game with an unverified image.
-  for(const v of ordered.slice(0,8)){
-   if(!alive())throw new Error('أُلغي تجهيز الصور.');
-   if(chosen.has(v.id)||failed.has(v.id))continue;
-   const p=await checkPicture(v,alive);
-   if(p){plan[i][j]=v;chosen.add(v.id);accept(v,p);found=true;break;}
-   failed.add(v.id);
+ let complete=0;
+ for(const i of positions){
+  const original=plan[i],cat=pictureCategory(original[0]);
+  const initial=await Promise.all(original.map(verify));
+  let pair=original.filter((x,j)=>initial[j]&&fitsPictureRound(x,plan,i)&&pictureCategory(x)===cat);
+  const replacements=available.filter(v=>fitsPictureRound(v,plan,i)&&pictureCategory(v)===cat&&!chosen.has(v.id)&&!failed.has(v.id));
+  for(const x of replacements.slice(0,4)){
+   if(pair.length===2)break;
+   if(await verify(x)){pair.push(x);chosen.add(x.id);}
   }
-  if(!found)throw new Error('لم نتمكن من تجهيز جميع صور البطولة من البنك المعتمد. تحقق من اتصال الإنترنت وأعد المحاولة؛ لم تُستهلك أي أسئلة.');
+  if(pair.length<2&&roundPictureType(plan,i)==='general'){
+   const other=available.filter(v=>fitsPictureRound(v,plan,i)&&pictureCategory(v)!==cat&&!chosen.has(v.id)&&!failed.has(v.id));
+   const cats=Object.keys(PICTURE_WEIGHTS).filter(k=>other.filter(x=>pictureCategory(x)===k).length>=2);
+   cats.sort((a,b)=>Number(other.filter(x=>pictureCategory(x)===b&&embeddedPicture(x)).length>=2)-Number(other.filter(x=>pictureCategory(x)===a&&embeddedPicture(x)).length>=2));
+   for(const k of cats){
+    const candidate=[];
+    const ordered=other.filter(v=>pictureCategory(v)===k).sort((a,b)=>Number(embeddedPicture(b))-Number(embeddedPicture(a)));
+    for(const x of ordered.slice(0,4)){
+     if(await verify(x))candidate.push(x);
+     if(candidate.length===2)break;
+    }
+    if(candidate.length===2){pair=candidate;break;}
+   }
+  }
+  if(pair.length!==2)throw new Error('لم نتمكن من تجهيز صورتين متكافئتين للجولة. تحقق من اتصال الإنترنت؛ لم تُستهلك أي أسئلة.');
+  plan[i]=pair;
+  for(const x of pair){chosen.add(x.id);assets.set(x.id,decoded.get(x.id));complete++;progress(complete,4);}
  }
- if(!alive())throw new Error('أُلغي تجهيز الصور.');
  return assets;
 }
 async function launch(recover){
@@ -521,12 +533,11 @@ async function prepareWholeImageBank(){
  if(typeof navigator==='undefined'||!navigator.serviceWorker?.controller||typeof caches==='undefined'){message='الحفظ المحلي للصور يحتاج تشغيل نسخة اللعبة المحدثة في المتصفح. افتح اللعبة مرة أخرى وأعد المحاولة.';render();return;}
  const token=++bankPrepToken;bankPrep=true;
  const alive=()=>bankPrep&&token===bankPrepToken;
- const all=window.IMAGE_BANK||[],remote=all.filter(x=>!embeddedPicture(x));
+ const all=(window.IMAGE_BANK||[]).filter(pictureCategory),remote=all.filter(x=>!embeddedPicture(x));
  let checked=0,decoded=0;
  try{
   await refreshPhotoCache();
-  // Prioritize approved portraits so that future offline tournaments have valid reserves.
-  const ordered=[...remote.filter(x=>x.listedPerson),...remote.filter(x=>!x.listedPerson)];
+  const ordered=remote;
   const progress=()=>{message='فحص وحفظ الصور: '+checked+' / '+remote.length+' • نجح عرض '+decoded;render();};
   progress();
   for(let i=0;i<ordered.length&&alive();i+=3){
@@ -536,8 +547,8 @@ async function prepareWholeImageBank(){
    checked+=batch.length;decoded+=result.filter(Boolean).length;progress();
   }
   await refreshPhotoCache();if(!alive())return;
-  const saved=all.filter(cachedPicture).length,persons=all.filter(x=>x.listedPerson&&cachedPicture(x)).length;
-  message='تم فحص '+checked+' صورة خارجية؛ نجح عرض '+decoded+'. عدد الصور المدمجة أو الموجودة في ذاكرة الجهاز: '+saved+' / '+all.length+'، منها '+persons+' شخصية معتمدة. يمكن إعادة التجهيز إذا فشل بعضها أو مسح المتصفح الذاكرة.';
+  const saved=all.filter(cachedPicture).length,flags=all.filter(x=>pictureCategory(x)==='flag'&&cachedPicture(x)).length;
+  message='تم فحص '+checked+' صورة خارجية؛ نجح عرض '+decoded+'. عدد الصور المدمجة أو الموجودة في ذاكرة الجهاز: '+saved+' / '+all.length+'، منها '+flags+' علماً. يمكن إعادة التجهيز إذا فشل بعضها أو مسح المتصفح الذاكرة.';
  }catch(e){if(alive())message='تعذر إكمال تجهيز البنك: '+e.message;}
  finally{if(token===bankPrepToken){bankPrep=false;render();}}
 }
@@ -551,13 +562,13 @@ function bankHealth(){
  const full=[...groups.values()].filter(g=>g.length>=4);
  const row=(title,items)=>{const n=items.filter(x=>!seen.has(x.id)).length,p=items.length?Math.round(n/items.length*100):0;return '<div class="archive-row"><b>'+title+'</b><p>'+n+' / '+items.length+' غير مستعمل ('+p+'%)'+(p<=20?' — يحتاج إثراء':'')+'</p><div style="height:8px;background:#333;border-radius:5px"><div style="height:8px;background:#6bc69a;border-radius:5px;width:'+p+'%"></div></div></div>';};
  const flagged=[...active,...pics,...DUEL_BANK].filter(x=>questionLearning(x.id).flag),learned=active.filter(x=>learnedDifficulty(x.id)).length;
- return P('<h3>مراقبة استهلاك البنك</h3><p>الأعداد للأسئلة الأصلية غير المستعملة؛ التدوير الأقدم فالأقدم عند النقص. المزاد والرهان والمضاعف يشتركون في البنك، فلا تجمع الأعداد.</p>'+row('المزاد — الأسئلة المؤهلة',facts.filter(auctionEligible))+row('الرهان والمضاعف — السؤال الأساسي',facts.filter(x=>!restrictedHard(x)))+row('المغامرة — الأسئلة النصية (ليست أزواجاً جاهزة)',facts)+row('التخمين',active.filter(x=>x.k==='number'&&!x.tieOnly))+row('الجواب الأخير',last)+'<p>مجموعات متكافئة فيها أربعة أسئلة جديدة: '+full.filter(g=>g.filter(x=>!seen.has(x.id)).length>=4).length+' / '+full.length+'</p>'+row('الصورة المجهولة — شخصيات معتمدة',pics.filter(x=>x.listedPerson))+row('الصورة المجهولة — بقية الصور',pics.filter(x=>!x.listedPerson))+row('المواجهة المباشرة — بنك مستقل',DUEL_BANK)+row('السؤال الحاسم',active.filter(x=>x.tieOnly))+'<p>أسئلة نصية لها تقييم مكتسب: '+learned+' • أسئلة معلّمة للمراجعة: '+flagged.length+'</p>'+flagged.slice(0,30).map(x=>'<div class="archive-row">'+esc(x.q)+' — '+esc(x.a)+B('إزالة علامة المراجعة','clearFlag',esc(x.id))+'</div>').join(''));
+ return P('<h3>مراقبة استهلاك البنك</h3><p>الأعداد للأسئلة الأصلية غير المستعملة؛ التدوير الأقدم فالأقدم عند النقص. المزاد والرهان والمضاعف يشتركون في البنك، فلا تجمع الأعداد.</p>'+row('المزاد — الأسئلة المؤهلة',facts.filter(auctionEligible))+row('الرهان والمضاعف — السؤال الأساسي',facts.filter(x=>!restrictedHard(x)))+row('المغامرة — الأسئلة النصية (ليست أزواجاً جاهزة)',facts)+row('التخمين',active.filter(x=>x.k==='number'&&!x.tieOnly))+row('الجواب الأخير',last)+'<p>مجموعات متكافئة فيها أربعة أسئلة جديدة: '+full.filter(g=>g.filter(x=>!seen.has(x.id)).length>=4).length+' / '+full.length+'</p>'+row('الصورة المجهولة — أعلام الدول',pics.filter(x=>pictureCategory(x)==='flag'))+row('الصورة المجهولة — صور متنوعة بلا شخصيات',pics.filter(x=>pictureCategory(x)&&pictureCategory(x)!=='flag'))+row('المواجهة المباشرة — بنك مستقل',DUEL_BANK)+row('السؤال الحاسم',active.filter(x=>x.tieOnly))+'<p>أسئلة نصية لها تقييم مكتسب: '+learned+' • أسئلة معلّمة للمراجعة: '+flagged.length+'</p>'+flagged.slice(0,30).map(x=>'<div class="archive-row">'+esc(x.q)+' — '+esc(x.a)+B('إزالة علامة المراجعة','clearFlag',esc(x.id))+'</div>').join(''));
 }
 function renderAdmin(){
  let list=allBank(), seen=new Set(meta.seen), h=`<div class="row"><h2 class="gold">${view==='edit'?'تحرير السؤال':'إدارة التطبيق'}</h2>${B('رجوع للعبة','back')}</div>`;
  if(view==='edit'){el.innerHTML=h+notice()+editForm();return;}
- h+=P(T(B('بنك الأسئلة','manage','','',false)+B('أرشيف البطولات','archive'))+F('بنك الصورة المجهولة — '+(window.IMAGE_BANK||[]).length+' صورة','imageBank','','')+T(B('النسخ الاحتياطي','data')+B('أسماء اللاعبين','players'))+F('بنك المواجهة المباشرة — '+DUEL_BANK.length+' سؤالاً','duelBank','','')+F('مراقبة استهلاك البنك والصعوبة','health','',''));
- if(view==='health'){h+=bankHealth();}else if(view==='duelBank'){h+=P('<h3>بنك مستقل — المواجهة المباشرة</h3><p>'+DUEL_BANK.length+' سؤالاً • '+DUEL_BANK.filter(x=>!seen.has(x.id)).length+' غير مستعمل</p>'+F('تصدير بنك المواجهة','exportDuels','','')+'<p class="muted">السؤال الجديد أولاً؛ ثم الأقدم استعمالاً عند الحاجة.</p>');}else if(view==='imageBank'){const imgs=window.IMAGE_BANK||[];h+=P('<h3>بنك مستقل — الصورة المجهولة</h3><p>'+imgs.length+' سؤالاً • '+imgs.filter(x=>!seen.has(x.id)).length+' غير مستعمل</p>'+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('تصدير بنك الصور','exportImages','','')+'<p class="muted">'+imgs.filter(embeddedPicture).length+' صورة مدمجة. الصور الأخرى تحفظ على الجهاز بعد نجاح التحميل، وقد يحذف المتصفح الذاكرة إذا احتاج المساحة.</p>');}else if(view==='archive'){h+=P('<h3>البطولات السابقة</h3>'+(meta.archive.length?meta.archive.map(x=>`<div class="archive-row"><b>${esc(x.m[0].join(' + '))} ${x.score[0]} — ${x.score[1]} ${esc(x.m[1].join(' + '))}</b><p class="muted">${esc(new Date(x.date).toLocaleString('ar-IQ'))}</p></div>`).join(''):'لم تنتهِ أي بطولة بعد.'));}
+ h+=P(T(B('بنك الأسئلة','manage','','',false)+B('أرشيف البطولات','archive'))+F('بنك الصورة المجهولة — '+(window.IMAGE_BANK||[]).filter(pictureCategory).length+' صورة فعالة','imageBank','','')+T(B('النسخ الاحتياطي','data')+B('أسماء اللاعبين','players'))+F('بنك المواجهة المباشرة — '+DUEL_BANK.length+' سؤالاً','duelBank','','')+F('مراقبة استهلاك البنك والصعوبة','health','',''));
+ if(view==='health'){h+=bankHealth();}else if(view==='duelBank'){h+=P('<h3>بنك مستقل — المواجهة المباشرة</h3><p>'+DUEL_BANK.length+' سؤالاً • '+DUEL_BANK.filter(x=>!seen.has(x.id)).length+' غير مستعمل</p>'+F('تصدير بنك المواجهة','exportDuels','','')+'<p class="muted">السؤال الجديد أولاً؛ ثم الأقدم استعمالاً عند الحاجة.</p>');}else if(view==='imageBank'){const all=window.IMAGE_BANK||[],imgs=all.filter(pictureCategory);h+=P('<h3>بنك مستقل — الصورة المجهولة</h3><p>'+imgs.length+' صورة فعالة • '+imgs.filter(x=>!seen.has(x.id)).length+' غير مستعملة • '+(all.length-imgs.length)+' صورة شخصية مستبعدة</p><p>الجولة الأولى: أعلام فقط. الجولة الثانية: متنوعة دون شخصيات أو أعلام.</p>'+Object.entries(PICTURE_WEIGHTS).map(([k,w])=>'<p>'+PICTURE_LABELS[k]+' — '+w+'% • '+imgs.filter(x=>pictureCategory(x)===k).length+' صورة</p>').join('')+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('تصدير بنك الصور','exportImages','','')+'<p class="muted">'+imgs.filter(embeddedPicture).length+' صورة مدمجة. الصور الأخرى تحفظ على الجهاز بعد نجاح التحميل، وقد يحذف المتصفح الذاكرة إذا احتاج المساحة.</p>');}else if(view==='archive'){h+=P('<h3>البطولات السابقة</h3>'+(meta.archive.length?meta.archive.map(x=>`<div class="archive-row"><b>${esc(x.m[0].join(' + '))} ${x.score[0]} — ${x.score[1]} ${esc(x.m[1].join(' + '))}</b><p class="muted">${esc(new Date(x.date).toLocaleString('ar-IQ'))}</p></div>`).join(''):'لم تنتهِ أي بطولة بعد.'));}
  else if(view==='data'){h+=P('<h3>النسخ الاحتياطي</h3><p>احفظ ملفاً كاملاً يشمل الأسئلة المضافة والتعديلات وسجل الاستخدام والبطولة الحالية.</p>'+F('تصدير نسخة كاملة','backup')+F('استعادة من ملف','pickBackup','','')+F('تصدير بنك الأسئلة فقط','exportBank','','')+F('استيراد أسئلة جديدة JSON','pickQuestions','','')+F('السماح بتكرار الأسئلة المستعملة','resetSeen','','red')+'<input hidden type="file" id="importFile" accept=".json,application/json"><p class="muted">استيراد الأسئلة يضيف الأسئلة الجديدة فقط. استعادة نسخة كاملة تستبدل البيانات المحلية بعد التأكيد.</p>');}
  else if(view==='players'){h+=P('<h3>الأسماء المتاحة</h3>'+meta.names.map((n,i)=>`<div class="row archive-row"><span>${esc(n)}</span>${B('حذف','removeName',i,'red')}</div>`).join('')+'<form id="nameForm"><label>اسم جديد<input name="name" maxlength="35" required></label><button class="full primary" type="submit">إضافة الاسم</button></form>');}
  else{let term=norm(search.toLowerCase());let filtered=list.filter(x=>(filter==='all'||(filter==='unused'?!x.playExcluded&&!seen.has(x.id):filter==='number'?x.k==='number'&&!x.tieOnly:filter==='tie'?x.k==='number'&&x.tieOnly:filter==='last'?x.k==='last':filter==='excluded'?!!x.playExcluded:x.person))&&(!term||norm((x.q+' '+x.a+' '+x.c).toLowerCase()).includes(term)));let pages=Math.max(1,Math.ceil(filtered.length/15));page=Math.min(page,pages-1);
