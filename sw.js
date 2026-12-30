@@ -1,6 +1,6 @@
-const CACHE='challenge5-shell-v5102r2-images244';
+const CACHE='challenge5-shell-v5110-flags159';
 const PHOTO_CACHE='challenge5-verified-photos-v1';
-const FILES=['./','./index.html','./style.css','./bank.js','./image-bank.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./style.css?v=5102r2','./bank.js?v=5102r2','./image-bank.js?v=5102r2','./app.js?v=5102r2'];
+const FILES=['./','./index.html','./style.css','./bank.js','./image-bank.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./style.css?v=5110','./bank.js?v=5110','./image-bank.js?v=5110','./app.js?v=5110','./last-knowledge.js?v=5110','./flag-bank.js?v=5110'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(p=>new Request(new URL(p,self.location.href),{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('challenge5-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('message',e=>{const d=e.data;if(d?.type==='evict-picture'&&typeof d.url==='string'&&/^https:\/\//.test(d.url)){e.waitUntil(caches.open(PHOTO_CACHE).then(c=>c.delete(d.url)).catch(()=>{}));}});
