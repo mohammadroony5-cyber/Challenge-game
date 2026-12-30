@@ -90,10 +90,12 @@ function weightedPicturePair(items){
  for(const v of groups){r-=v.w;if(r<0){g=v;break;}}
  return g.items.slice(0,2);
 }
+const QUESTION_VARIANTS=[["v510-0047","q3803f97e13fa2"],["v510-0071","qd155ef79f4d8b"],["v510-0056","q859c48f7100a7"],["v510-0061","q76d19e8f177e3"],["v510-0049","q2f03d26ab55a7"],["v52-0128","q777c35cccc76a"],["v52-0090","qe8ccfbeb9e694"],["v52-0091","q9a0c809c8e318"],["v52-0057","qa834484506aae"],["v52-0058","qc319a2948ad3a"],["v52-0063","q1313b67c2e370"],["v52-0053","qef8959838e905"],["v510-0089","q2c88ab7284ac0"],["v52-0135","q718ce69153d63"],["v52-0148","q12faa3a5ae0f6"],["v52-0147","q0e22e4c208f36"],["v510-extra-014","v510-extra-001"]];
 function makePlan(){
- const seen=new Set(meta.seen),bank=allBank().filter(x=>!x.playExcluded),available=shuffle(bank.filter(x=>!seen.has(x.id))),taken=new Set();
+ const seen=new Set(meta.seen),age=new Map(meta.seen.map((id,i)=>[id,i])),rawBank=allBank().filter(x=>!x.playExcluded),liveIds=new Set(rawBank.map(x=>x.id)),suppressed=new Set();
+ for(const group of QUESTION_VARIANTS){const active=group.filter(id=>liveIds.has(id));if(!active.length)continue;const last=Math.max(-1,...group.map(id=>age.get(id)??-1));if(last>=0)for(const id of active){seen.add(id);age.set(id,last);}for(const id of active.slice(1))suppressed.add(id);}
+ const bank=rawBank.filter(x=>!suppressed.has(x.id)),available=shuffle(bank.filter(x=>!seen.has(x.id))),taken=new Set();
  // Oldest last-used eligible fact, only as a shortage fallback.
- const age=new Map(meta.seen.map((id,i)=>[id,i]));
  const old=bank.filter(x=>seen.has(x.id)).sort((a,b)=>age.get(a.id)-age.get(b.id));
  // User-provided questions receive a modest temporary sampling boost, interleaved with the rest of the bank.
  const recentSource=x=>x.source==='user-2026-12-19'||x.source==='user-2026-12-20'||x.source==='user-2026-12-21'; const preferred=available.filter(recentSource), ordinary=available.filter(x=>!recentSource(x)), pool=[];
