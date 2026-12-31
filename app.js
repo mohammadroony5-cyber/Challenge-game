@@ -166,10 +166,13 @@ function buildPlan(rawBank,recent){
    const d=auctionDomain(x);if(!groups.has(d))groups.set(d,[]);groups.get(d).push(x);
   }
   let priorityCount=0,newCount=0,geoCount=0,personCount=0,focusCount=0;
-  const cap=d=>['cartoon','math','quran','medical'].includes(d)?1:2;
-  const canAdd=d=>(counts.get(d)||0)<cap(d)&&(d!=='medical'||(useMedical&&medicalSlots===0));
+  // Exclusive auction buckets: personalities and geography may occur twice; every other category once.
+  const categoryCounts=new Map();
+  const bucket=(d,role)=>role==='person'?'person':d;
+  const cap=d=>d==='geo'||d==='person'?2:1;
+  const canAdd=(d,role='other')=>{const k=bucket(d,role);return (categoryCounts.get(k)||0)<cap(k)&&(d!=='medical'||(useMedical&&medicalSlots===0));};
   function pairFor(d,role,allowOld=false){
-   if(!canAdd(d))return null;
+   if(!canAdd(d,role))return null;
    const free=(groups.get(d)||[]).filter(v=>!taken.has(v.id)&&(role==='person'?auctionPerson(v):role==='geo'?d==='geo'&&!auctionPerson(v):d!=='geo'&&!auctionPerson(v)));
    const fresh=free.filter(v=>!seen.has(v.id));
    const older=allowOld?free.filter(v=>seen.has(v.id)&&auctionRecycleEligible(v)).sort((a,b)=>age.get(a.id)-age.get(b.id)):[];
@@ -192,7 +195,7 @@ function buildPlan(rawBank,recent){
    return null;
   }
   function personSlot(domains,allowOld=false,maxCount=1){
-   const ds=domains.filter(d=>!['geo','cartoon','math','quran','medical'].includes(d)&&canAdd(d)&&(counts.get(d)||0)<maxCount);
+   const ds=domains.filter(d=>!['geo','cartoon','math','quran','medical'].includes(d)&&canAdd(d,'person')&&(counts.get(d)||0)<maxCount);
    for(const d of ds){const pair=pairFor(d,'person');if(pair)return {d,pair};}
    if(!allowOld)return null;
    const candidates=ds.map(d=>({d,pair:pairFor(d,'person',true)})).filter(v=>v.pair);
@@ -204,7 +207,7 @@ function buildPlan(rawBank,recent){
   }
   const domains=shuffle([...groups.keys()]);
   function addSlot(d,pair,role){
-   const [a,b]=pair;main.push(a);spare.push(b);slots.push(d);
+   const [a,b]=pair,k=bucket(d,role);if(!canAdd(d,role))throw Error('تجاوز حد فئة المزاد');categoryCounts.set(k,(categoryCounts.get(k)||0)+1);main.push(a);spare.push(b);slots.push(d);
    taken.add(a.id);taken.add(b.id);usedMain.add(norm(a.a));usedSpare.add(norm(b.a));
    counts.set(d,(counts.get(d)||0)+1);if(d==='medical')medicalSlots++;
    if(role==='geo')geoCount++;if(role==='person'){personCount++;auctionNames.add(norm(a.a));auctionNames.add(norm(b.a));}
@@ -226,24 +229,24 @@ function buildPlan(rawBank,recent){
    }
    for(const d of shuffle(domains)){
     if(geoCount+personCount>=2)break;
-    if(['geo','cartoon','math'].includes(d)||(counts.get(d)||0)>=1)continue;
+    if(['geo','cartoon','math','quran','medical'].includes(d)||(counts.get(d)||0)>=1)continue;
     const pair=pairFor(d,'person');if(pair)addSlot(d,pair,'person');
    }
   }
   // A visible football allocation, then history and science; the remaining slots stay diverse.
-  for(const d of ['sport','history','science']){if(main.length===10)break;if(!counts.has(d)){const pair=pairFor(d,'other');if(pair)addSlot(d,pair,'other');}}
-  if(main.length<10&&(counts.get('sport')||0)<2&&Math.random()<0.82){const pair=pairFor('sport','other');if(pair)addSlot('sport',pair,'other');}
-  if(main.length<10&&!counts.has('quran')&&Math.random()<0.65){const pair=pairFor('quran','other');if(pair)addSlot('quran',pair,'other');}
+  for(const d of ['sport','history','science']){if(main.length===10)break;if(canAdd(d)){const pair=pairFor(d,'other');if(pair)addSlot(d,pair,'other');}}
+  
+  if(main.length<10&&canAdd('quran')&&Math.random()<0.65){const pair=pairFor('quran','other');if(pair)addSlot('quran',pair,'other');}
   if(main.length<10&&useMedical&&medicalSlots===0&&Math.random()<1/remainingAuctions){const pair=pairFor('medical','other');if(pair)addSlot('medical',pair,'other');}
-  for(const d of domains){if(main.length===10)break;if(d==='geo'||counts.has(d)||d==='medical')continue;const pair=pairFor(d,'other');if(pair)addSlot(d,pair,'other');}
-  // Allow a second broad-domain item only when necessary; specialist caps never relaxed.
+  for(const d of domains){if(main.length===10)break;if(d==='geo'||!canAdd(d)||d==='medical')continue;const pair=pairFor(d,'other');if(pair)addSlot(d,pair,'other');}
+  // Fill only still-unused exclusive categories; a personality does not consume its topic slot.
   if(main.length<10)for(const d of shuffle(domains)){
    if(main.length===10)break;
    if(d==='geo'||d==='medical'||!canAdd(d))continue;
    const pair=pairFor(d,'other');if(pair)addSlot(d,pair,'other');
   }
   if(main.length<10&&geoCount+personCount<4&&geoCount<2){const pair=pairFor('geo','geo');if(pair)addSlot('geo',pair,'geo');}
-  while(main.length<10&&geoCount+personCount<4){const slot=personSlot(domains,false,2);if(!slot)break;addSlot(slot.d,slot.pair,'person');}
+  while(main.length<10&&personCount<2){const slot=personSlot(domains,false,Infinity);if(!slot)break;addSlot(slot.d,slot.pair,'person');}
   // No fresh compatible slots remain. Choose the oldest compatible recycled pair
   // across remaining domains, while retaining the cartoon/math caps and quota.
   while(main.length<10){
@@ -253,7 +256,7 @@ function buildPlan(rawBank,recent){
   }
   // A depleted pool may use another geo/person slot within the same 2–4 quota.
   if(main.length<10&&geoCount+personCount<4&&geoCount<2){const pair=pairFor('geo','geo',true);if(pair)addSlot('geo',pair,'geo');}
-  while(main.length<10&&geoCount+personCount<4){const slot=personSlot(domains,true,2);if(!slot)break;addSlot(slot.d,slot.pair,'person');}
+  while(main.length<10&&personCount<2){const slot=personSlot(domains,true,Infinity);if(!slot)break;addSlot(slot.d,slot.pair,'person');}
   if(main.length!==10)throw new Error('الأسئلة غير المستعملة لا تكفي لمزاد متنوع وعادل مع الاحتياط. أضف أسئلة أو أعد السماح بالأسئلة السابقة.');
   const order=shuffle(main.map((_,i)=>i));
   const make=items=>({k:'A',c:'ثقافة متنوعة — مزاد متوازن',q:'أجب عن أي تلميح من القائمة. لا تُحسب الإجابة المكررة.',l:order.map(i=>[esc(bareFact(items[i].q)),esc(items[i].a)]),helpOptions:order.map(i=>factChoices(items[i])),ids:order.map(i=>items[i].id),domains:order.map(i=>slots[i])});
@@ -474,7 +477,7 @@ function startTiebreak(){
  s.alt=false;s.j=[false,false];s.t=(s.tieAttempt-1+(s.tieFirst??(s.tieFirst=Math.random()<0.5?0:1)))%2;s.raw=[null,null];s.g=[null,null];s.entered=[false,false];s.digits='';s.ask='';s.p='ready';clock();
 }
 function commit(){learnRound();const d=delta(),tie=q().k==='T';s.score=s.score.map((v,t)=>v+d[t]);if(!tie)s.used=s.used.map((v,t)=>v||s.j[t]);s.log.push({i:tie?s.plan.length+(s.tieAttempt||1)-1:s.i,k:q().k,d});if(tie||s.i===s.plan.length-1){if(s.score[0]===s.score[1])startTiebreak();else finish()}else{s.i++;fresh()}}
-const B=(l,a,v='',c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`,F=(l,a,v='',c='primary',dis=false)=>B(l,a,v,'full '+c,dis),P=h=>`<div class="panel">${h}</div>`,T=h=>`<div class="two">${h}</div>`,three=h=>`<div class="three">${h}</div>`,head=()=>`<div class="row"><b class="gold">🏆 بطولة التحدي 5.15.1</b><span class="muted">${s.p==='end'?'النهائي':s.tie?'السؤال الحاسم '+s.tieAttempt:`الجولة ${s.i+1}/${s.plan.length}`}</span></div>`+T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}"><b>${team(t)}</b><div class="num">${s.score[t]}</div><span class="muted">🃏 ${s.used[t]?'مستعمل':'متاح'}</span></div>`).join(''))+`<div class="track" style="grid-template-columns:repeat(${s.plan.length},1fr)">${s.plan.map((_,i)=>`<i class="${i<s.i||s.p==='end'||s.tie?'done':i===s.i?'now':''}"></i>`).join('')}</div>`,heading=()=>`<div class="row"><h3>${labels[q().k]}</h3><span class="muted">${q().c}${s.alt?' • بديل':''}</span></div>`,key=a=>F(s.key?'إخفاء الجواب':'👁 جواب الحكم','key','','')+(s.key?`<div class="answer">${a}</div>`:''),turn=()=>`<p class="gold">دور ${team(s.t)}</p><p class="muted">الإجابة شفهياً وسراً للحكم.</p>`,timer=()=>P(`<div class="row"><div id="cup32clock" class="num">${left()} ث</div>${B(s.deadline?'⏸ إيقاف':s.started?'▶ استئناف':'▶ ابدأ الوقت','timer','','primary',left()===0)}</div><div class="bar"><i id="cup32bar" style="width:${left()/duration()*100}%;background:#6bc69a"></i></div>${left()===0?'<p class="muted">انتهى الوقت. ثبّت فقط الإجابات التي قيلت قبله.</p>':''}`),log=()=>P('<b>سجل النقاط</b>'+s.log.map(l=>`<div class="row"><span>${l.i+1}. ${labels[l.k]}</span><b>${sign(l.d[0])} | ${sign(l.d[1])}</b></div>`).join(''));
+const B=(l,a,v='',c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`,F=(l,a,v='',c='primary',dis=false)=>B(l,a,v,'full '+c,dis),P=h=>`<div class="panel">${h}</div>`,T=h=>`<div class="two">${h}</div>`,three=h=>`<div class="three">${h}</div>`,head=()=>`<div class="row"><b class="gold">🏆 بطولة التحدي 5.15.2</b><span class="muted">${s.p==='end'?'النهائي':s.tie?'السؤال الحاسم '+s.tieAttempt:`الجولة ${s.i+1}/${s.plan.length}`}</span></div>`+T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}"><b>${team(t)}</b><div class="num">${s.score[t]}</div><span class="muted">🃏 ${s.used[t]?'مستعمل':'متاح'}</span></div>`).join(''))+`<div class="track" style="grid-template-columns:repeat(${s.plan.length},1fr)">${s.plan.map((_,i)=>`<i class="${i<s.i||s.p==='end'||s.tie?'done':i===s.i?'now':''}"></i>`).join('')}</div>`,heading=()=>`<div class="row"><h3>${labels[q().k]}</h3><span class="muted">${q().c}${s.alt?' • بديل':''}</span></div>`,key=a=>F(s.key?'إخفاء الجواب':'👁 جواب الحكم','key','','')+(s.key?`<div class="answer">${a}</div>`:''),turn=()=>`<p class="gold">دور ${team(s.t)}</p><p class="muted">الإجابة شفهياً وسراً للحكم.</p>`,timer=()=>P(`<div class="row"><div id="cup32clock" class="num">${left()} ث</div>${B(s.deadline?'⏸ إيقاف':s.started?'▶ استئناف':'▶ ابدأ الوقت','timer','','primary',left()===0)}</div><div class="bar"><i id="cup32bar" style="width:${left()/duration()*100}%;background:#6bc69a"></i></div>${left()===0?'<p class="muted">انتهى الوقت. ثبّت فقط الإجابات التي قيلت قبله.</p>':''}`),log=()=>P('<b>سجل النقاط</b>'+s.log.map(l=>`<div class="row"><span>${l.i+1}. ${labels[l.k]}</span><b>${sign(l.d[0])} | ${sign(l.d[1])}</b></div>`).join(''));
 function helpSpec(slot){
  const x=q();if(!x||s.ask)return null;
  if(slot.startsWith('a')&&x.k==='A'&&['bid','auction'].includes(s.p)){
@@ -497,7 +500,7 @@ function revealHelp(slot){
  const z=helpSpec(slot);if(!z||z.locked||z.options.length!==4||s.helpShown?.[slot])return false;
  s.helpShown??={};s.helpShown[slot]=shuffle(z.options);return true;
 }
-function render(){if(s.p==='end'&&s.score[0]===s.score[1]&&Array.isArray(s.plan)&&s.plan.length){meta.archive=meta.archive.filter(x=>x.id!==s.id);startTiebreak()}persistNow();if(bankPrep){el.innerHTML=P('<h2 class="gold center">تجهيز بنك الصور للعمل دون إنترنت</h2><p>تفحص اللعبة الصور وتحفظ الناجحة على هذا الجهاز. لن تُكشف الصور أو تُستهلك الأسئلة.</p>'+notice()+F('إيقاف التجهيز','cancelBankPrep','',''));return;}if(view!=='play'){renderAdmin();return;}if(prepActive){el.innerHTML=P('<h2 class="gold center">تجهيز صور البطولة</h2><p class="center">نفحص الصور الأساسية والاحتياطية قبل اللعب، دون كشفها.</p>'+notice()+F('إلغاء التجهيز','cancelPrep','',''));return;}if(s.p==='setup'){el.innerHTML=`<div class="center"><h2 class="gold">🏆 بطولة جديدة 5.15.1</h2><p>14 جولة • 7 فقرات • اختيار حر للفرق</p></div>`+P(T([0,1].map(t=>B('الفريق '+(t+1),'active',t,(t?'orange':'blue')+(s.active===t?' selected':''))).join(''))+'<p class="muted">حدد الفريق ثم اختر أسماءه.</p>'+T(names().map((n,i)=>{let t=s.m[0].includes(n)?0:s.m[1].includes(n)?1:-1;return B(esc(n),'member',i,t===0?'blue':t===1?'orange':'')}).join('')))+P(T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}">${team(t)}</div>`).join(''))+F('ابدأ البطولة','launch','','primary',!s.m.every(m=>m.length))+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('مسح الاختيار','clear','','')+F('↻ استعادة يدوية','manual','','')+(s.manual?recovery():'')+F('إدارة بنك الأسئلة والإعدادات','manage','',''))+notice()+`<p class="muted">${persist?'الحفظ التلقائي مفعّل':'الحفظ الدائم غير متاح في هذه الواجهة'}</p>`;return}if(s.ask==='home'){el.innerHTML=head()+P('<h3>العودة إلى الصفحة الرئيسية؟</h3><p>ستنتهي البطولة الحالية دون اعتماد فائز. تبقى الأسئلة المضافة والإعدادات وأرشيف البطولات محفوظة، ويمكن اختيار فرق جديدة.</p>'+T(B('نعم، العودة','yes','','red')+B('إلغاء ومواصلة اللعب','cancel')));return;}let h=head()+F('⌂ العودة إلى الصفحة الرئيسية','home','',''),x=q();switch(s.p){case 'ready':if(x.k==='V'){h+=P(heading()+'<p>'+rules.V+'</p>'+F('تحديد الفريق البادئ','start'));break;}if(x.k==='I'){h+=P(heading()+'<p>'+rules.I+'</p><p class="muted">اكتبوا الإجابتين سراً؛ يبدأ الوقت بعد تحميل الصورة.</p>'+F('ابدأ تحدي الصورة','start'));break;}if(x.k==='T'){h+=P('<h2 class="gold center">🤝 تعادل — سؤال حاسم '+s.tieAttempt+'</h2><p>سؤال تخمين صعب مشترك، 30 ثانية لكل فريق. الأقرب يفوز بالبطولة بنقطة واحدة. عند تساوي المسافة ننتقل إلى سؤال آخر. لا جوكر ولا كشف للإجابة قبل تثبيت التخمينين.</p>'+F('كشف السؤال الحاسم','start'));break;}if(x.k==='L'){h+=P(heading()+`<p>${rules.L}</p><p class="gold">دور ${team(s.t)}</p>`+F('كشف السؤال','start'));break;}h+=P(heading()+`<p>${rules[x.k]}</p><p class="muted">الجوكر يضاعف الربح أو الخسارة لهذه الجولة.</p>`+T([0,1].map(t=>B((s.j[t]?'✓ ':'🃏 ')+team(t),'joker',t,s.j[t]?'selected':'',s.used[t])).join(''))+F('كشف التحدي','start'));break;case 'imageLoading':h+=P(heading()+'<p class="center">جاري تحميل الصورة… لن يبدأ الوقت قبل اكتمال التحميل.</p>');break;
+function render(){if(s.p==='end'&&s.score[0]===s.score[1]&&Array.isArray(s.plan)&&s.plan.length){meta.archive=meta.archive.filter(x=>x.id!==s.id);startTiebreak()}persistNow();if(bankPrep){el.innerHTML=P('<h2 class="gold center">تجهيز بنك الصور للعمل دون إنترنت</h2><p>تفحص اللعبة الصور وتحفظ الناجحة على هذا الجهاز. لن تُكشف الصور أو تُستهلك الأسئلة.</p>'+notice()+F('إيقاف التجهيز','cancelBankPrep','',''));return;}if(view!=='play'){renderAdmin();return;}if(prepActive){el.innerHTML=P('<h2 class="gold center">تجهيز صور البطولة</h2><p class="center">نفحص الصور الأساسية والاحتياطية قبل اللعب، دون كشفها.</p>'+notice()+F('إلغاء التجهيز','cancelPrep','',''));return;}if(s.p==='setup'){el.innerHTML=`<div class="center"><h2 class="gold">🏆 بطولة جديدة 5.15.2</h2><p>14 جولة • 7 فقرات • اختيار حر للفرق</p></div>`+P(T([0,1].map(t=>B('الفريق '+(t+1),'active',t,(t?'orange':'blue')+(s.active===t?' selected':''))).join(''))+'<p class="muted">حدد الفريق ثم اختر أسماءه.</p>'+T(names().map((n,i)=>{let t=s.m[0].includes(n)?0:s.m[1].includes(n)?1:-1;return B(esc(n),'member',i,t===0?'blue':t===1?'orange':'')}).join('')))+P(T([0,1].map(t=>`<div class="score ${t?'orange':'blue'}">${team(t)}</div>`).join(''))+F('ابدأ البطولة','launch','','primary',!s.m.every(m=>m.length))+F('تجهيز بنك الصور للعمل دون إنترنت','prepareBank','','')+F('مسح الاختيار','clear','','')+F('↻ استعادة يدوية','manual','','')+(s.manual?recovery():'')+F('إدارة بنك الأسئلة والإعدادات','manage','',''))+notice()+`<p class="muted">${persist?'الحفظ التلقائي مفعّل':'الحفظ الدائم غير متاح في هذه الواجهة'}</p>`;return}if(s.ask==='home'){el.innerHTML=head()+P('<h3>العودة إلى الصفحة الرئيسية؟</h3><p>ستنتهي البطولة الحالية دون اعتماد فائز. تبقى الأسئلة المضافة والإعدادات وأرشيف البطولات محفوظة، ويمكن اختيار فرق جديدة.</p>'+T(B('نعم، العودة','yes','','red')+B('إلغاء ومواصلة اللعب','cancel')));return;}let h=head()+F('⌂ العودة إلى الصفحة الرئيسية','home','',''),x=q();switch(s.p){case 'ready':if(x.k==='V'){h+=P(heading()+'<p>'+rules.V+'</p>'+F('تحديد الفريق البادئ','start'));break;}if(x.k==='I'){h+=P(heading()+'<p>'+rules.I+'</p><p class="muted">اكتبوا الإجابتين سراً؛ يبدأ الوقت بعد تحميل الصورة.</p>'+F('ابدأ تحدي الصورة','start'));break;}if(x.k==='T'){h+=P('<h2 class="gold center">🤝 تعادل — سؤال حاسم '+s.tieAttempt+'</h2><p>سؤال تخمين صعب مشترك، 30 ثانية لكل فريق. الأقرب يفوز بالبطولة بنقطة واحدة. عند تساوي المسافة ننتقل إلى سؤال آخر. لا جوكر ولا كشف للإجابة قبل تثبيت التخمينين.</p>'+F('كشف السؤال الحاسم','start'));break;}if(x.k==='L'){h+=P(heading()+`<p>${rules.L}</p><p class="gold">دور ${team(s.t)}</p>`+F('كشف السؤال','start'));break;}h+=P(heading()+`<p>${rules[x.k]}</p><p class="muted">الجوكر يضاعف الربح أو الخسارة لهذه الجولة.</p>`+T([0,1].map(t=>B((s.j[t]?'✓ ':'🃏 ')+team(t),'joker',t,s.j[t]?'selected':'',s.used[t])).join(''))+F('كشف التحدي','start'));break;case 'imageLoading':h+=P(heading()+'<p class="center">جاري تحميل الصورة… لن يبدأ الوقت قبل اكتمال التحميل.</p>');break;
 case 'imageError':h+=P(heading()+'<p>تعذّر تحميل الصورة. لم تُحتسب أي نقاط ولم يُستهلك السؤال.</p>'+F('إعادة محاولة التحميل','imageRetry')+F(s.alt?'استبدال الصورة بصورة جديدة':'استخدام الصورة الاحتياطية','imageReplace','',''));break;
 case 'imagePlay':{
  const live=!!s.deadline&&left()>0;
