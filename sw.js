@@ -1,6 +1,6 @@
-const CACHE='challenge5-shell-v5156-flags93';
+const CACHE='challenge5-shell-v5160-rounds15';
 const PHOTO_CACHE='challenge5-verified-photos-v1';
-const FILES=['./','./index.html','./style.css','./bank.js','./image-bank.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./style.css?v=5156','./bank.js?v=5156','./image-bank.js?v=5156','./app.js?v=5156','./last-knowledge.js?v=5156','./flag-bank.js?v=5156','./auction-bank.js?v=5156','./quality-bank.js?v=5156','./enrichment-bank.js?v=5156','./legacy-help.js?v=5156','./auction-curated.js?v=5156','./expansion-bank.js?v=5156','./flags-expansion.js?v=5156'];
+const FILES=['./','./index.html','./style.css','./bank.js','./image-bank.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./style.css?v=5160','./bank.js?v=5160','./image-bank.js?v=5160','./app.js?v=5160','./new-round-banks.js?v=5160','./last-knowledge.js?v=5160','./flag-bank.js?v=5160','./auction-bank.js?v=5160','./quality-bank.js?v=5160','./enrichment-bank.js?v=5160','./legacy-help.js?v=5160','./auction-curated.js?v=5160','./expansion-bank.js?v=5160','./flags-expansion.js?v=5160'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(p=>new Request(new URL(p,self.location.href),{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('challenge5-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('message',e=>{const d=e.data;if(d?.type==='evict-picture'&&typeof d.url==='string'&&/^https:\/\//.test(d.url)){e.waitUntil(caches.open(PHOTO_CACHE).then(c=>c.delete(d.url)).catch(()=>{}));}});
